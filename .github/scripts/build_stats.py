@@ -118,7 +118,14 @@ def main():
     snaps = snaps[-400:]
 
     prev = [s for s in snaps if s["d"] < entry["d"]]
-    today_delta = (total - int(prev[-1]["total"])) if prev else None
+    if prev:
+        today_delta = total - int(prev[-1]["total"])
+    else:
+        earlier_today = [s for s in snaps if s["d"] == entry["d"]]
+        if earlier_today:
+            today_delta = total - int(earlier_today[0]["total"])
+        else:
+            today_delta = 0 if total == 0 else None
 
     week_ago = (today - datetime.timedelta(days=7)).isoformat()
     older = [s for s in snaps if s["d"] <= week_ago]
@@ -262,6 +269,7 @@ def render(total, rows, today_delta, week_delta, now):
       <li>كل مرة حد بينزّل ملف الـAPK من صفحة الإصدارات بتتحسب هنا، والرقم جاي من GitHub مباشرة.</li>
       <li>لو نفس الشخص نزّل أكتر من مرة، بتتحسب كل مرة. يعني الرقم ده عدد التحميلات، وممكن يكون أكتر من عدد الأشخاص.</li>
       <li>التحميلات اللي حصلت قبل ما ننقل الملف لصفحة الإصدارات (٢٦ ديسمبر ٢٠٢٦) مش محسوبة هنا، لأن الملف وقتها كان بيتحمّل من غير عدّاد.</li>
+      <li>GitHub بيجمّع الأرقام ويحدّثها كل ١٠ دقايق تقريباً، فممكن الرقم يظهر متأخر شوية.</li>
       <li>الصفحة بتتحدث تلقائياً كل ٣ ساعات، وأول ما تنشر نسخة جديدة بتتحدث على طول.</li>
     </ul>
   </section>
