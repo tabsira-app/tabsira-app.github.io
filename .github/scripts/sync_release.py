@@ -79,7 +79,7 @@ def ensure_release(apk):
     body = notes + ("\n\n" if notes else "") + (
         "ملف تثبيت تطبيق تبصرة — الإصدار %s (أندرويد 5 فأحدث).\n"
         "نزّل الملف %s، افتحه، واسمح بالتثبيت من هذا المصدر.\n\n"
-        "عدد التحميلات بيظهر تحت اسم الملف هنا، وفي صفحة الإحصاءات: %sstats/" % (version, apk, SITE)
+        "عدد التحميلات بيظهر جنب اسم الملف هنا، وفي صفحة الإحصاءات: %sstats/" % (version, apk, SITE)
     )
 
     release = api("GET", "/repos/%s/releases/tags/%s" % (REPO, tag))
