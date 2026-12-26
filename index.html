@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تبصرة · تحميل التطبيق</title>
+<meta name="description" content="تبصرة: مواقيت الصلاة بالتوقيت المصري، وأذكار كاملة بمصادرها، والمصحف بالخط العثماني، وكتب، وتسميع. تحميل مباشر لملف APK، الإصدار 1.4، 16.6 ميجابايت، أندرويد 5 فأحدث.">
+<meta name="theme-color" content="#0d1512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تبصرة · تحميل التطبيق">
+<meta property="og:description" content="مواقيت الصلاة، والأذكار بمصادرها، والمصحف في تطبيق واحد هادي. الإصدار 1.4، 16.6 ميجابايت، مجاني.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:#0d1512;
+    color:#f5f8f6;
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Droid Arabic Naskh","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.85;
+  }
+  .bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;
+    background-image:url("assets/bg.jpg");
+    background-position:center center;
+    background-size:cover;
+    background-repeat:no-repeat}
+  .bg-veil{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1;
+    background-image:linear-gradient(180deg,rgba(5,13,11,0.55) 0%,rgba(5,13,11,0.72) 45%,rgba(5,13,11,0.85) 100%)}
+  .rain{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2;overflow:hidden;pointer-events:none}
+  .rain span{position:absolute;top:-160px;left:-15%;right:-15%;height:2000px;
+    background-image:url("assets/rain.png");
+    background-repeat:repeat;
+    opacity:0.5;
+    animation:rainfall 1.1s linear infinite}
+  @keyframes rainfall{
+    from{transform:translateY(0)}
+    to{transform:translateY(160px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rain span{animation:none;opacity:0.35}
+  }
+
+  .wrap{position:relative;z-index:3;max-width:760px;margin:0 auto;padding:18px 12px 40px}
+
+  .card{
+    background-color:rgba(11,24,21,0.80);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:22px;
+    box-shadow:0 12px 34px rgba(0,0,0,0.42);
+    padding:22px 16px 24px;
+    margin:0 0 16px;
+  }
+
+  .hero{text-align:center;padding-top:14px}
+  .hero img{width:96px;height:96px;display:block;margin:0 auto 14px;
+    border-radius:24px;border:1px solid rgba(255,255,255,0.22);
+    box-shadow:0 10px 26px rgba(0,0,0,0.45)}
+  h1{font-size:34px;line-height:1.25;margin:0 0 8px;font-weight:700;color:#ffffff}
+  .intro{margin:0 auto;max-width:32ch;color:#dbe5e0;font-size:16.5px}
+  .facts{margin:14px 0 0;color:#cfdcd6;font-size:13.5px}
+  .facts b{font-weight:700;color:#9fe3cf}
+  .facts i{font-style:normal;color:rgba(255,255,255,0.35);margin:0 8px}
+
+  .btn{
+    display:block;
+    margin:22px 0 0;
+    background-color:#f3cd7d;
+    background-image:linear-gradient(180deg,#f8d999 0%,#eec066 100%);
+    color:#20180a;
+    text-decoration:none;
+    text-align:center;
+    padding:18px 16px;
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:14px;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.4;
+    box-shadow:0 8px 22px rgba(0,0,0,0.45);
+  }
+  .btn small{display:block;font-weight:600;font-size:12.5px;color:rgba(32,24,10,0.72);margin-top:4px}
+
+  .btn-ghost{
+    display:block;
+    margin:12px 0 0;
+    background-color:rgba(9,22,19,0.72);
+    color:#ffffff;
+    text-decoration:none;
+    text-align:center;
+    padding:15px 16px;
+    border:1px solid rgba(159,227,207,0.55);
+    border-radius:14px;
+    font-size:16px;
+    font-weight:700;
+    line-height:1.4;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+  .btn-ghost small{display:block;font-weight:400;font-size:12.5px;color:#bcd4cb;margin-top:3px}
+
+  .under{margin:12px 0 0;text-align:center;color:#c8d6d0;font-size:13px}
+
+  h2{font-size:19px;font-weight:700;margin:0 0 4px;color:#ffffff}
+  h2 span{display:block;font-size:13px;font-weight:400;color:#a9bdb6;margin-top:3px}
+
+  .gallery{overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+    padding:14px 0 6px;margin:0;-webkit-overflow-scrolling:touch}
+  .gallery figure{display:inline-block;white-space:normal;vertical-align:top;
+    width:46%;max-width:212px;margin:0 0 0 12px}
+  .gallery figure:last-child{margin-left:0}
+  .gallery img{width:100%;height:auto;display:block;border-radius:16px;
+    border:1px solid rgba(255,255,255,0.2);background-color:#0d1a17;
+    box-shadow:0 6px 16px rgba(0,0,0,0.4)}
+  .gallery figcaption{color:#c8d6d0;font-size:12.5px;text-align:center;margin-top:7px}
+
+  ul.features{list-style:none;margin:12px 0 0;padding:0}
+  ul.features li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
+  ul.features li:last-child{border-bottom:0;padding-bottom:2px}
+  ul.features b{display:block;font-size:15.5px;font-weight:700;color:#ffffff}
+  ul.features span{display:block;color:#d3dfda;font-size:14px;line-height:1.75;margin-top:3px}
+
+  ol.steps{list-style:none;counter-reset:s;margin:14px 0 0;padding:0}
+  ol.steps li{counter-increment:s;position:relative;padding:0 36px 0 0;margin:0 0 14px;
+    font-size:14.5px;color:#dbe5e0;line-height:1.8}
+  ol.steps li:before{content:counter(s);position:absolute;right:0;top:2px;
+    width:26px;height:26px;border-radius:50%;
+    background-color:rgba(159,227,207,0.2);border:1px solid rgba(159,227,207,0.45);
+    color:#c8f2e4;font-size:13px;font-weight:700;line-height:26px;text-align:center}
+
+  dl.file{margin:14px 0 0;font-size:14px}
+  dl.file div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
+  dl.file div:last-child{border-bottom:0}
+  dl.file dt{color:#a9bdb6;font-size:13px;flex:0 0 auto;margin-left:12px}
+  dl.file dd{margin:0;text-align:left;font-size:13.5px;color:#ffffff;word-break:break-word}
+  dl.file dd.hash{font-family:monospace;font-size:11.5px;direction:ltr;text-align:left;
+    line-height:1.55;word-break:break-all;color:#cfe6dd}
+
+  .note{margin:0;background-color:rgba(9,22,19,0.7);border:1px solid rgba(255,255,255,0.16);
+    border-radius:14px;padding:14px 15px;font-size:13.5px;color:#dbe5e0;line-height:1.8}
+  .note b{color:#ffffff}
+
+  footer{position:relative;z-index:3;margin:24px 0 0;text-align:center;color:#b6c7c0;font-size:12.5px;line-height:2}
+  footer .brand{color:#ffffff;font-weight:700}
+  footer .credit{color:#93a8a1;font-size:11px;margin-top:6px}
+
+  @media (min-width:620px){
+    .wrap{padding:32px 18px 56px}
+    .card{padding:34px 32px 36px;border-radius:26px}
+    h1{font-size:40px}
+    .gallery figure{width:29%}
+    .btn{font-size:20px;padding:20px 18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="bg-veil"></div>
+<div class="rain"><span></span></div>
+
+<div class="wrap">
+
+  <main class="card hero">
+    <img src="assets/icon.png" width="96" height="96" alt="أيقونة تطبيق تبصرة">
+    <h1>تبصرة</h1>
+    <p class="intro">مواقيت الصلاة، والأذكار بمصادرها، والمصحف في تطبيق واحد هادي.</p>
+    <p class="facts"><b>الإصدار 1.4</b><i>·</i><b>16.6 ميجابايت</b><i>·</i>أندرويد 5 فأحدث</p>
+
+    <a class="btn" href="tabsira-1.4.0.apk" download="tabsira-1.4.0.apk" rel="noopener">تحميل التطبيق<small>ملف APK · 16.6 ميجا · مجاني</small></a>
+    <p class="under">التحميل مباشر من غير حساب ولا تسجيل.</p>
+
+    <a class="btn-ghost" href="https://www.youtube.com/@Tbsira" rel="noopener">قناة تبصرة على يوتيوب<small>youtube.com/@Tbsira</small></a>
+  </main>
+
+  <section class="card">
+    <h2>من داخل التطبيق<span>صور حقيقية من التطبيق</span></h2>
+    <div class="gallery">
+      <figure><img src="assets/shot-1.jpg" width="460" height="995" alt="شاشة مواقيت اليوم في تطبيق تبصرة"><figcaption>مواقيت اليوم</figcaption></figure>
+      <figure><img src="assets/shot-2.jpg" width="460" height="995" alt="شاشة الأذكار في تطبيق تبصرة"><figcaption>الأذكار</figcaption></figure>
+      <figure><img src="assets/shot-3.jpg" width="460" height="995" alt="شاشة المصحف في تطبيق تبصرة"><figcaption>المصحف</figcaption></figure>
+      <figure><img src="assets/shot-4.jpg" width="460" height="995" alt="شاشة الكتب في تطبيق تبصرة"><figcaption>الكتب</figcaption></figure>
+      <figure><img src="assets/shot-5.jpg" width="460" height="995" alt="شاشة الاستماع في تطبيق تبصرة"><figcaption>الاستماع</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>المميزات</h2>
+    <ul class="features">
+      <li><b>مواقيت الصلاة بالتوقيت المصري</b><span>مواقيت اليوم كاملة، مع الصلاة القادمة والوقت الباقي لها.</span></li>
+      <li><b>أذكار كاملة بمصادرها</b><span>أذكار الصباح والمساء والنوم وغيرها، ومعاها مصدر كل ذكر.</span></li>
+      <li><b>المصحف بالخط العثماني</b><span>قراءة المصحف بخط عثماني واضح داخل التطبيق.</span></li>
+      <li><b>كتب</b><span>١٤ كتاب في مكتبة داخل التطبيق، كل كتاب بتحقيقه، للقراءة في أي وقت.</span></li>
+      <li><b>تسميع</b><span>تسميع لمراجعة اللي حفظته.</span></li>
+      <li><b>تذكير الصلاة على النبي ﷺ</b><span>تنبيه على فترات يصلي على النبي ﷺ في أي وقت.</span></li>
+      <li><b>فهرس السور بعلامة مرجعية وبحث</b><span>فهرس السور كامل، مع علامة مرجعية على السورة اللي واقف عندها وبحث سريع.</span></li>
+      <li><b>التلوين التجويدي</b><span>تلوين أحكام التجويد بأربعة ألوان، بمفتاح في الإعدادات تشغّله وتقفله وقت ما تحب.</span></li>
+      <li><b>شكل صفحة المصحف</b><span>صفحة المصحف بالإطار والوردات الذهبية، زي المصحف المطبوع.</span></li>
+      <li><b>التفسير بالشكل الجديد</b><span>التفسير معروض بشكل أسهل في القراءة مع كل آية.</span></li>
+      <li><b>٢٤ قارئ</b><span>٢٤ قارئ للاستماع للتلاوة جوه التطبيق.</span></li>
+      <li><b>حركة تقليب اختيارية</b><span>حركة تقليب الصفحات اختيارية، تشغّلها أو تقفلها من الإعدادات.</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>طريقة التثبيت</h2>
+    <ol class="steps">
+      <li>اضغط زر التحميل اللي فوق.</li>
+      <li>لو المتصفح سألك على الإذن، اسمح بالتنزيل.</li>
+      <li>افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.</li>
+      <li>لو ظهرت رسالة التثبيت من مصادر غير معروفة، اسمح للمتصفح من الإعدادات ← التطبيقات ← المتصفح ← التثبيت من مصادر غير معروفة، وبعدها اضغط تثبيت.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>بيانات الملف</h2>
+    <dl class="file">
+      <div><dt>اسم الملف</dt><dd>tabsira-1.4.0.apk</dd></div>
+      <div><dt>الحجم</dt><dd>16,552,992 بايت (16.6 ميجابايت)</dd></div>
+      <div><dt>الإصدار</dt><dd>1.4</dd></div>
+      <div><dt>اسم الحزمة</dt><dd>com.tabsira.app</dd></div>
+      <div><dt>يتطلب</dt><dd>أندرويد 5.0 فأحدث</dd></div>
+      <div><dt>SHA-256</dt><dd class="hash">94660c25f3fa4abd3ca72a7e7f022b45c4d39269c03f1ac2c27a5e1df278d827</dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <div class="note">
+      <b>مش على Google Play لحد الآن.</b> التطبيق بيتثبت من ملف APK مباشرة، ومجاني. أندرويد ممكن ينبهك إن التطبيق من مصدر غير معروف، وده طبيعي لو نزّلته من هنا.
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="brand">تبصرة</span> · الإصدار 1.4 · آخر تحديث ٢٦ ديسمبر ٢٠٢٦</div>
+    <div class="credit">صورة الخلفية: Woodland covered in fog، رخصة CC0</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
