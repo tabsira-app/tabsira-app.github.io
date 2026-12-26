@@ -1,10 +1,10 @@
 {
-  "versionCode": 16,
-  "versionName": "2.0.5",
-  "url": "https://tabsira-app.github.io/tabsira-2.0.5.apk",
-  "sizeBytes": 40973724,
-  "sha256": "bed2be10062c39eac545a87e12677670f2147caea0d76753fedeceb3358a39c7",
-  "notes": "١١ صوت أذان لمؤذنين من مكة والمدينة ومصر تختار منهم، والمصحف رجع ورق مصمت، وشاشة دخول جديدة، وكل الأصوات مقفولة افتراضيًا.",
-  "publishedAt": "2026-12-26T22:36:00+02:00",
+  "versionCode": 17,
+  "versionName": "2.0.6",
+  "url": "https://tabsira-app.github.io/tabsira-2.0.6.apk",
+  "sizeBytes": 40975095,
+  "sha256": "7cc325b8a376f6e6fbcf16462d607a8434fc281fc842e7eb571d678ffd73e1f8",
+  "notes": "فيه تنبيه جوه التطبيق لما تنزل نسخة جديدة، وأصوات الأذان لسه زي ما هي.",
+  "publishedAt": "2026-12-26T22:41:00+02:00",
   "minSdk": 21
 }
