@@ -1,10 +1,10 @@
 {
-  "versionCode": 17,
-  "versionName": "2.0.6",
-  "url": "https://tabsira-app.github.io/tabsira-2.0.6.apk",
-  "sizeBytes": 40975095,
-  "sha256": "7cc325b8a376f6e6fbcf16462d607a8434fc281fc842e7eb571d678ffd73e1f8",
-  "notes": "فيه تنبيه جوه التطبيق لما تنزل نسخة جديدة، وأصوات الأذان لسه زي ما هي.",
-  "publishedAt": "2026-12-26T22:41:00+02:00",
+  "versionCode": 18,
+  "versionName": "2.0.7",
+  "url": "https://tabsira-app.github.io/tabsira-2.0.7.apk",
+  "sizeBytes": 40979835,
+  "sha256": "6ee84eb0afed498ac73b52edc63d274287203ddc7648b9214dbb6e93f22f5d92",
+  "notes": "التطبيق بقى ينبهك بإشعار واضح لما تنزل نسخة جديدة، وتقدر تنزّلها من نفس الإشعار.",
+  "publishedAt": "2026-12-26T22:46:00+02:00",
   "minSdk": 21
 }
