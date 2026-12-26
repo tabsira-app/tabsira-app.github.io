@@ -2,9 +2,10 @@
  "snapshots": [
   {
    "d": "2026-12-26",
-   "total": 3,
+   "total": 4,
    "by_asset": {
-    "tabsira-2.0.7.apk": 0,
+    "tabsira-2.0.8.apk": 0,
+    "tabsira-2.0.7.apk": 1,
     "tabsira-2.0.6.apk": 3
    }
   }
