@@ -117,19 +117,13 @@ def main():
     snaps.sort(key=lambda s: s["d"])
     snaps = snaps[-400:]
 
+    # العدّ بدأ النهارده: مفيش قياس قبل كده، فكل التحميلات محسوبة على النهارده.
     prev = [s for s in snaps if s["d"] < entry["d"]]
-    if prev:
-        today_delta = total - int(prev[-1]["total"])
-    else:
-        earlier_today = [s for s in snaps if s["d"] == entry["d"]]
-        if earlier_today:
-            today_delta = total - int(earlier_today[0]["total"])
-        else:
-            today_delta = 0 if total == 0 else None
+    today_delta = (total - int(prev[-1]["total"])) if prev else total
 
     week_ago = (today - datetime.timedelta(days=7)).isoformat()
     older = [s for s in snaps if s["d"] <= week_ago]
-    week_delta = (total - int(older[-1]["total"])) if older else None
+    week_delta = (total - int(older[-1]["total"])) if older else total
 
     os.makedirs(STATS_DIR, exist_ok=True)
     with open(os.path.join(STATS_DIR, "history.json"), "w", encoding="utf-8") as f:
@@ -270,6 +264,7 @@ def render(total, rows, today_delta, week_delta, now):
       <li>لو نفس الشخص نزّل أكتر من مرة، بتتحسب كل مرة. يعني الرقم ده عدد التحميلات، وممكن يكون أكتر من عدد الأشخاص.</li>
       <li>التحميلات اللي حصلت قبل ما ننقل الملف لصفحة الإصدارات (٢٦ ديسمبر ٢٠٢٦) مش محسوبة هنا، لأن الملف وقتها كان بيتحمّل من غير عدّاد.</li>
       <li>GitHub بيجمّع الأرقام ويحدّثها كل ١٠ دقايق تقريباً، فممكن الرقم يظهر متأخر شوية.</li>
+      <li>العدّ بدأ ٢٦ ديسمبر ٢٠٢٦، فـ«النهارده» و«آخر ٧ أيام» بيساووا الإجمالي لحد ما تعدّي أول ٧ أيام.</li>
       <li>الصفحة بتتحدث تلقائياً كل ٣ ساعات، وأول ما تنشر نسخة جديدة بتتحدث على طول.</li>
     </ul>
   </section>
