@@ -50,7 +50,7 @@ def fmt_size(b):
         b = int(b)
     except (TypeError, ValueError):
         return "-"
-    return "{:.1f} ميجا".format(b / (1024.0 * 1024.0))
+    return "{:.1f} ميجا".format(b / 1000000.0)
 
 
 def ar_date(d):
