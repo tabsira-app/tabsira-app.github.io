@@ -99,6 +99,40 @@
   }
   .btn-ghost small{display:block;font-weight:400;font-size:12.5px;color:#bcd4cb;margin-top:3px}
 
+  /* شريط النسخة الجديدة */
+  .newver{
+    text-align:center;
+    padding:14px 14px 15px;
+    margin:0 0 14px;
+    background-color:rgba(12,38,32,0.88);
+    border-color:rgba(159,227,207,0.55);
+  }
+  .newver .tag{
+    display:inline-block;
+    background-color:#9fe3cf;
+    color:#0c231c;
+    font-size:11.5px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+  }
+  .newver p{margin:9px 0 0;font-size:15px;color:#eaf4ef;line-height:1.7}
+  .newver p b{color:#9fe3cf;font-weight:700}
+  .newver a{
+    display:inline-block;
+    margin-top:11px;
+    padding:10px 20px;
+    border-radius:11px;
+    background-color:#f3cd7d;
+    background-image:linear-gradient(180deg,#f8d999 0%,#eec066 100%);
+    color:#20180a;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.5);
+    box-shadow:0 6px 16px rgba(0,0,0,0.38);
+  }
+
   .under{margin:12px 0 0;text-align:center;color:#c8d6d0;font-size:13px}
 
   h2{font-size:19px;font-weight:700;margin:0 0 4px;color:#ffffff}
@@ -160,6 +194,13 @@
 <div class="rain"><span></span></div>
 
 <div class="wrap">
+
+  <!-- عند نشر نسخة جديدة: حدّث الرقم والحجم والرابط هنا وفي version.json -->
+  <div class="card newver">
+    <span class="tag">نسخة جديدة</span>
+    <p>الإصدار <b>2.0.5</b> متاح الآن · 41 ميجابايت</p>
+    <a href="tabsira-2.0.5.apk" download="tabsira-2.0.5.apk" rel="noopener">نزّل التحديث</a>
+  </div>
 
   <main class="card hero">
     <img src="assets/icon.png" width="96" height="96" alt="أيقونة تطبيق تبصرة">
