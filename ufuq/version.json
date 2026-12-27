@@ -1,7 +1,7 @@
 {
  "versionCode": 43,
  "versionName": "1.2.31",
- "url": "https://tabsira-app.github.io/ufuq/ufuq-1.2.31.apk",
+ "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/ufuq-v1.2.31/ufuq-1.2.31.apk",
  "sizeBytes": 6274789,
  "sha256": "27060bebdc3376701d47026005c463d339cdf956644287b27f92c32d0dba4908",
  "notes": "أُفق 1.2.31: رسالة أوضح لما الطلب نفسه فيه مشكلة: بقى يقولك السبب الحقيقي بدل ما يلخبطك في المفتاح. واحترام Retry-After لما الخدمة تطلب تهدئة — بقى يستنى بدل ما يعيد المحاولة فورًا.",
