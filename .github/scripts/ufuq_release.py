@@ -113,6 +113,23 @@ def main():
     else:
         print("asset already there:", apk, asset.get("download_count"), "downloads")
 
+    # شيل أي إصدار قديم لأُفق لسه من غير أي تحميل (نسخة اتستبدلت قبل ما تنزل)
+    try:
+        cur = tuple(int(x) for x in version.split("."))
+        for rel in api("GET", "/repos/%s/releases?per_page=100" % REPO) or []:
+            tag_old = rel.get("tag_name") or ""
+            m = re.match(r"^ufuq-v(\d+(?:\.\d+)*)$", tag_old)
+            if not m:
+                continue
+            if tuple(int(x) for x in m.group(1).split(".")) >= cur:
+                continue
+            counts = [int(a.get("download_count") or 0) for a in (rel.get("assets") or [])]
+            if counts and sum(counts) == 0:
+                api("DELETE", "/repos/%s/releases/%s" % (REPO, rel["id"]))
+                print("removed stale release", tag_old)
+    except Exception as exc:  # noqa: BLE001
+        print("cleanup skipped:", exc)
+
     url = asset["browser_download_url"]
     if os.path.exists(ver_path):
         with open(ver_path, encoding="utf-8") as f:
