@@ -124,7 +124,7 @@ def main():
             if tuple(int(x) for x in m.group(1).split(".")) >= cur:
                 continue
             counts = [int(a.get("download_count") or 0) for a in (rel.get("assets") or [])]
-            if counts and sum(counts) == 0:
+            if (not counts) or sum(counts) == 0:
                 api("DELETE", "/repos/%s/releases/%s" % (REPO, rel["id"]))
                 print("removed stale release", tag_old)
     except Exception as exc:  # noqa: BLE001
