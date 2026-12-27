@@ -1,0 +1,40 @@
+name: إصدار أُفق
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ufuq/*.apk"
+      - "ufuq/version.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ufuq-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: اربط ملف الـAPK بإصدار على GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/ufuq_release.py
+
+      - name: احفظ التغييرات
+        run: |
+          git config user.name "ufuq-release-bot"
+          git config user.email "ufuq-release-bot@users.noreply.github.com"
+          git add ufuq/version.json
+          if git diff --cached --quiet; then
+            echo "لا يوجد تغيير"
+            exit 0
+          fi
+          git commit -m "ربط نسخة أُفق بإصدارها على GitHub"
+          git pull --rebase --autostash origin main || true
+          git push

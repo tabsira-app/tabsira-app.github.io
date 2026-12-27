@@ -77,6 +77,9 @@ def collect():
             name = asset.get("name") or ""
             if not name.lower().endswith(".apk"):
                 continue
+            # إحصاءات تبصرة بتحسب ملفات تبصرة بس — أُفق ليه إصداراته وصفحته لوحده
+            if not name.lower().startswith("tabsira-"):
+                continue
             count = int(asset.get("download_count") or 0)
             total += count
             by_asset[name] = by_asset.get(name, 0) + count

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أُفق · تحميل التطبيق</title>
+<meta name="description" content="أُفق: مساحة عمل بالذكاء الاصطناعي — ترفع ملفك، وتطلب شغلك، ويطلع فيديو أو صورة أو صوت أو إعلان جاهز. تحميل مباشر لملف APK، أندرويد ٥ فأحدث.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أُفق · تحميل التطبيق">
+<meta property="og:description" content="من ملفك… لشغل جاهز. الإصدار 1.0.0، مجاني، أندرويد ٥ فأحدث.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16;--panel:rgba(18,31,60,.72);--panel2:rgba(11,19,36,.8);
+  --ink:#eef3ff;--ink2:#c6d3ee;--muted:#8fa1c2;--line:rgba(126,152,204,.18);
+  --brand1:#7c6bff;--brand2:#38c8f0;--amber:#ffb45c;
+  --grad:linear-gradient(135deg,#7c6bff,#38c8f0);
+  --r:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:#070b16;color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;
+  background:radial-gradient(1100px 700px at 50% -12%,#16224a 0%,#0a1024 48%,#070b16 100%)}
+.bg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;
+  background:radial-gradient(700px 420px at 50% 88%,rgba(255,154,77,.14),transparent 70%)}
+.rain{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.5}
+.rain i{position:absolute;top:-12%;width:1px;height:120px;display:block;
+  background:linear-gradient(180deg,transparent,rgba(178,214,255,.5));animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh)}}
+@media (prefers-reduced-motion:reduce){.rain i{animation:none}}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 18px;margin:0 0 14px;backdrop-filter:blur(10px);
+  box-shadow:0 18px 40px rgba(3,7,18,.45)}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.35}
+p{margin:0}
+
+/* نسخة جديدة */
+.newver{border-color:rgba(255,90,90,.34);
+  background:linear-gradient(150deg,rgba(255,80,80,.16),rgba(255,140,80,.08) 60%,rgba(16,26,48,.7));
+  box-shadow:0 0 0 1px rgba(255,90,90,.1),0 0 28px rgba(255,70,70,.18)}
+.newver .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff5f5f,#ff8a4c);
+  border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.newver p{font-size:13.5px;color:var(--ink2)}
+.newver b{color:#ff9b9b}
+.newver .nl{font-size:12.5px;color:var(--muted);margin-top:6px}
+.newver a{display:inline-block;margin-top:12px;font-weight:700;font-size:13.5px;color:#fff;
+  background:linear-gradient(135deg,#ff5f5f,#ff8a4c);border-radius:12px;padding:11px 16px;text-decoration:none}
+
+/* البطاقة الرئيسية */
+.hero{text-align:center;padding:26px 18px 22px}
+.hero img{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto 14px;
+  box-shadow:0 12px 30px rgba(90,80,220,.35)}
+.hero h1{font-size:34px;letter-spacing:.5px}
+.hero .intro{color:var(--ink2);font-size:15px;margin-top:6px}
+.hero .facts{margin:14px 0 18px;font-size:13px;color:var(--muted)}
+.hero .facts b{color:var(--ink)}
+.hero .facts i{font-style:normal;margin:0 8px;opacity:.5}
+.btn{display:block;text-decoration:none;border-radius:16px;padding:15px;font-weight:700;font-size:16px;
+  color:#08101f;background:var(--grad);box-shadow:0 12px 28px rgba(90,80,220,.3)}
+.btn small{display:block;font-weight:600;font-size:11.5px;opacity:.8;margin-top:2px}
+.btn-ghost{display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel2);
+  border-radius:16px;padding:13px;margin-top:10px;font-weight:600;font-size:14px;color:var(--ink)}
+.btn-ghost small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px;direction:ltr}
+.under{font-size:11.5px;color:var(--muted);margin-top:12px}
+.under a{color:var(--amber);text-decoration:none}
+
+h2{font-size:17px;margin-bottom:4px}
+h2 span{font-size:11.5px;color:var(--muted);font-weight:400;margin-inline-start:8px}
+.gallery{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;-webkit-overflow-scrolling:touch}
+.gallery figure{margin:0;flex:0 0 172px}
+.gallery img{width:172px;height:auto;border-radius:14px;display:block;border:1px solid var(--line);background:#0a1122}
+.gallery figcaption{font-size:11px;color:var(--muted);text-align:center;padding-top:6px}
+.features{list-style:none;margin:12px 0 0;padding:0}
+.features li{padding:11px 0;border-bottom:1px solid rgba(126,152,204,.1);font-size:13.5px}
+.features li:last-child{border-bottom:0}
+.features b{display:block;font-size:14px;margin-bottom:2px}
+.features span{color:var(--muted);font-size:12.5px}
+.steps{margin:12px 0 0;padding-inline-start:20px;font-size:13.5px;color:var(--ink2)}
+.steps li{margin-bottom:8px}
+.file{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0 0}
+.file div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;
+  border-bottom:1px solid rgba(126,152,204,.1);font-size:13px}
+.file div:last-child{border-bottom:0}
+.file dt{color:var(--muted)}
+.file dd{margin:0;text-align:left;direction:ltr;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+.file dd.hash{word-break:break-all;max-width:60%}
+.note{font-size:12.5px;color:var(--muted);line-height:1.9}
+.note b{color:var(--ink2)}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 0 0}
+footer a{color:var(--amber);text-decoration:none}
+footer .credit{font-size:10.5px;opacity:.6;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="rain" id="rain"></div>
+
+<div class="wrap">
+
+  <!-- أحدث نسخة: بيتحدّث تلقائي من version.json -->
+  <div class="card newver" id="newver" hidden>
+    <span class="tag">نسخة جديدة</span>
+    <p>الإصدار <b id="nvName">1.0.0</b> متاح الآن <span id="nvSize"></span></p>
+    <p class="nl" id="nvNotes"></p>
+    <a id="nvLink" href="#" rel="noopener">نزّل النسخة</a>
+  </div>
+
+  <main class="card hero">
+    <img src="assets/icon.png" width="96" height="96" alt="أيقونة تطبيق أُفق">
+    <h1>أُفق</h1>
+    <p class="intro">مساحة عمل بالذكاء الاصطناعي — من ملفك… لشغل جاهز.</p>
+    <p class="facts"><b id="fVer">الإصدار 1.0.0</b><i>·</i><b id="fSize">—</b><i>·</i>أندرويد ٥ فأحدث</p>
+
+    <a class="btn" id="dlBtn" href="#" download="ufuq-1.0.0.apk" rel="noopener">تحميل التطبيق<small>ملف APK · مجاني</small></a>
+    <p class="under">التحميل مباشر من غير حساب ولا تسجيل · <a class="mini" href="stats/">عدد التحميلات</a></p>
+
+    <a class="btn-ghost" href="https://tabsira-app.github.io/" rel="noopener">تطبيق تبصرة<small>tabsira-app.github.io</small></a>
+    <a class="btn-ghost" href="https://www.youtube.com/@Tbsira" rel="noopener">قناة تبصرة على يوتيوب<small>youtube.com/@Tbsira</small></a>
+  </main>
+
+  <section class="card">
+    <h2>من داخل التطبيق<span>صور حقيقية من التطبيق</span></h2>
+    <div class="gallery">
+      <figure><img src="assets/shot-1.jpg" alt="الشاشة الرئيسية في تطبيق أُفق" loading="lazy"><figcaption>الرئيسية</figcaption></figure>
+      <figure><img src="assets/shot-2.jpg" alt="مساحة الشغل وطلب جديد" loading="lazy"><figcaption>المساحة</figcaption></figure>
+      <figure><img src="assets/shot-3.jpg" alt="ملفاتي والمعاينة" loading="lazy"><figcaption>ملفاتي</figcaption></figure>
+      <figure><img src="assets/shot-4.jpg" alt="الإعدادات والخلفيات" loading="lazy"><figcaption>الإعدادات</figcaption></figure>
+      <figure><img src="assets/shot-5.jpg" alt="قواعد المحتوى: منع رسم الوجوه والتقييد بالشريعة" loading="lazy"><figcaption>قواعد المحتوى</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>المميزات</h2>
+    <ul class="features">
+      <li><b>ارفع أي ملف</b><span>صور، فيديو، PDF، صوت، أو أي ملف تاني — معاينة وقائمة وكل حاجة محفوظة على جهازك.</span></li>
+      <li><b>مساحة شغل واضحة</b><span>تحدّد نوع الشغل (فيديو، صورة، صوت، إعلان، إدارة قناة، بحث بمصادر)، وتكتب طلبك، وترفق ملفاتك.</span></li>
+      <li><b>منع رسم الوجوه</b><span>قاعدة مفعّلة بالكود: أي طلب فيه ملامح وجه بيتوقف قبل ما يتبعت، وبتشوف السبب.</span></li>
+      <li><b>مبني على أحكام الشريعة</b><span>الموسيقى والخمر والميسر والربا والمحتوى المحرّم مرفوضين قبل التنفيذ، والقواعد مكتوبة ومربوطة بالكود.</span></li>
+      <li><b>خطوط عربية وإنجليزية</b><span>٨ خطوط عربية و٦ لاتينية جوه التطبيق، تختار خطك وتشوف المعاينة قبل الحفظ.</span></li>
+      <li><b>خلفيات تختارها</b><span>مطر، فجر، ليل، نجوم، غابة، بحيرة، بحر، نار، أو بدون خلفية — والحركة بتقف لوحدها لما التطبيق يروح ورا.</span></li>
+      <li><b>حساب على الجهاز</b><span>اسمك وصورتك وبياناتك محفوظة على جهازك، ونسخة احتياطية تاخدها وترجّعها وقت ما تحب.</span></li>
+      <li><b>عربي وإنجليزي</b><span>الواجهة كلها بالعربي، وبالإنجليزي بضغطة واحدة.</span></li>
+      <li><b>تحديث من جوه التطبيق</b><span>لما تنزل نسخة جديدة بيظهر كارت أحمر واضح، والضغط عليه بيفتح صفحة التحميل.</span></li>
+      <li><b>خفيف على الأجهزة القديمة</b><span>الملف الأساسي صغير، وكل شاشة بتحمّل ملفاتها وقت ما تفتح، فمفيش تهنيج على التابلت.</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>طريقة التثبيت</h2>
+    <ol class="steps">
+      <li>اضغط زر التحميل اللي فوق.</li>
+      <li>لو المتصفح سألك على الإذن، اسمح بالتنزيل.</li>
+      <li>افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.</li>
+      <li>لو ظهرت رسالة التثبيت من مصادر غير معروفة، اسمح للمتصفح من الإعدادات ← التطبيقات ← المتصفح ← التثبيت من مصادر غير معروفة، وبعدها اضغط تثبيت.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>بيانات الملف</h2>
+    <dl class="file">
+      <div><dt>اسم الملف</dt><dd id="dName">ufuq-1.0.0.apk</dd></div>
+      <div><dt>الحجم</dt><dd id="dSize">—</dd></div>
+      <div><dt>الإصدار</dt><dd id="dVer">1.0.0</dd></div>
+      <div><dt>اسم الحزمة</dt><dd>com.ufuq.app</dd></div>
+      <div><dt>يتطلب</dt><dd>أندرويد 5.0 فأحدث</dd></div>
+      <div><dt>SHA-256</dt><dd class="hash" id="dHash">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <div class="note">
+      <b>مش على Google Play.</b> التطبيق بيتثبت من ملف APK مباشرة، ومجاني.
+      أندرويد ممكن ينبهك إن التطبيق من مصدر غير معروف، وده طبيعي لو نزّلته من هنا.
+      <br><br>
+      <b>المحرّك الذكي:</b> النسخة دي فيها التطبيق كامل (الملفات، المساحة، القواعد، الحساب، الإعدادات، التحديث).
+      الجزء اللي بينفّذ الشغل (فيديو/صور/صوت) بيتوصّل بخدمة ذكاء اصطناعي على حساب المستخدم،
+      والتطبيق بيقول ده بوضوح جوه المساحة لحد ما يتوصّل.
+    </div>
+  </section>
+
+  <footer>
+    <div><span style="color:#fff;font-weight:700">أُفق</span> · الإصدار <span id="ftVer">1.0.0</span> · مجاني</div>
+    <div style="margin-top:6px"><a href="https://tabsira-app.github.io/">تطبيق تبصرة</a> · <a href="https://www.youtube.com/@Tbsira">قناة تبصرة</a></div>
+    <div class="credit">أُفق — مساحة عمل بالذكاء الاصطناعي</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  /* مطر خفيف في الخلفية — ٢٤ خط بس، مفيش أي صور */
+  var r = document.getElementById('rain');
+  for (var i = 0; i < 24; i++) {
+    var s = document.createElement('i');
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.animationDuration = (1.6 + Math.random() * 1.6).toFixed(2) + 's';
+    s.style.animationDelay = '-' + (Math.random() * 3).toFixed(2) + 's';
+    s.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+    r.appendChild(s);
+  }
+
+  function fmt(b) {
+    b = +b || 0;
+    if (!b) return '—';
+    if (b < 1048576) return (b / 1024).toFixed(0) + ' كيلو';
+    return (b / 1048576).toFixed(1) + ' ميجا';
+  }
+
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r2) { return r2.ok ? r2.json() : null; })
+    .then(function (d) {
+      if (!d) return;
+      var name = d.versionName || '1.0.0';
+      var hasSize = !!d.sizeBytes;
+      var size = hasSize ? fmt(d.sizeBytes) : '';
+      var url = d.url || ('ufuq-' + name + '.apk');
+      var file = 'ufuq-' + name + '.apk';
+
+      document.getElementById('fVer').textContent = 'الإصدار ' + name;
+      var fsEl = document.getElementById('fSize');
+      if (hasSize) { fsEl.textContent = size; }
+      else { fsEl.hidden = true; var sep = document.querySelector('.facts i'); if (sep) sep.hidden = true; }
+      document.getElementById('ftVer').textContent = name;
+      document.getElementById('dName').textContent = file;
+      document.getElementById('dSize').textContent = hasSize ? ((+d.sizeBytes).toLocaleString('en-US') + ' بايت (' + size + ')') : 'بيتحدد بعد البناء';
+      document.getElementById('dVer').textContent = name;
+      document.getElementById('dHash').textContent = d.sha256 || '—';
+
+      var dl = document.getElementById('dlBtn');
+      dl.href = url;
+      dl.setAttribute('download', file);
+      dl.innerHTML = 'تحميل التطبيق<small>ملف APK · ' + (hasSize ? size + ' · ' : '') + 'مجاني</small>';
+
+      if (d.notes) {
+        document.getElementById('newver').hidden = false;
+        document.getElementById('nvName').textContent = name;
+        document.getElementById('nvSize').textContent = hasSize ? size : '';
+        document.getElementById('nvNotes').textContent = d.notes;
+        var nv = document.getElementById('nvLink');
+        nv.href = url;
+        nv.setAttribute('download', file);
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

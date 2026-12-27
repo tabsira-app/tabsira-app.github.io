@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أُفق · عدد التحميلات</title>
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--panel:rgba(18,31,60,.72);--ink:#eef3ff;--muted:#8fa1c2;--line:rgba(126,152,204,.18);
+  --brand1:#7c6bff;--brand2:#38c8f0;--grad:linear-gradient(135deg,#7c6bff,#38c8f0)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#16224a,#0a1024 55%,#070b16) fixed,#070b16;
+  color:var(--ink);min-height:100vh;line-height:1.8}
+.wrap{max-width:560px;margin:0 auto;padding:26px 16px 40px}
+a{color:var(--ink);text-decoration:none}
+h1{font-size:22px;margin:0 0 4px}
+p{margin:0;color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;
+  box-shadow:0 18px 40px rgba(3,7,18,.45)}
+.total{font-size:44px;font-weight:700;line-height:1.2;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lbl{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{text-align:start;padding:9px 4px;border-bottom:1px solid rgba(126,152,204,.12)}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.back{display:inline-block;margin-top:18px;font-size:13px;color:#ffb45c}
+.err{color:#ffb45c;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>أُفق · عدد التحميلات</h1>
+  <p>الأرقام دي بتيجي من عدّاد تحميلات الإصدارات على GitHub، وبتتحدّث كل ما الصفحة تفتح.</p>
+
+  <div class="card">
+    <div class="lbl">إجمالي التحميلات</div>
+    <div class="total" id="total">—</div>
+    <div class="lbl" id="sub">بيتحمّل…</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">كل إصدار</div>
+    <table>
+      <thead><tr><th>الإصدار</th><th>التاريخ</th><th class="n">تحميلات</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="3" class="lbl">—</td></tr></tbody>
+    </table>
+  </div>
+
+  <a class="back" href="../">← رجوع لصفحة التحميل</a>
+</div>
+
+<script>
+(function () {
+  var REPO = 'tabsira-app/tabsira-app.github.io';
+  var API = 'https://api.github.com/repos/' + REPO + '/releases?per_page=30';
+
+  function num(n) { return (+n || 0).toLocaleString('en-US'); }
+
+  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (list) {
+      if (!list || !list.length) throw new Error('empty');
+      list = list.filter(function (r) { return (r.tag_name || '').indexOf('ufuq-') === 0; });
+      var total = 0, rows = '';
+      for (var i = 0; i < list.length; i++) {
+        var rel = list[i];
+        if ((rel.tag_name || '').indexOf('ufuq-') !== 0) continue;
+        var c = 0;
+        for (var j = 0; j < rel.assets.length; j++) c += rel.assets[j].download_count || 0;
+        total += c;
+        var d = (rel.published_at || '').slice(0, 10);
+        rows += '<tr><td>' + (rel.tag_name || rel.name || '') + '</td><td class="n">' + d +
+                '</td><td class="n">' + num(c) + '</td></tr>';
+      }
+      document.getElementById('total').textContent = num(total);
+      document.getElementById('sub').textContent = 'من ' + list.length + ' إصدار على GitHub';
+      document.getElementById('rows').innerHTML = rows;
+    })
+    .catch(function (e) {
+      document.getElementById('total').textContent = '—';
+      document.getElementById('sub').innerHTML =
+        '<span class="err">مش قادر أجيب الأرقام دلوقتي. جرّب تحديث الصفحة، أو شوف التحميلات على GitHub.</span>';
+    });
+})();
+</script>
+</body>
+</html>
