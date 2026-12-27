@@ -113,20 +113,29 @@ def main():
     else:
         print("asset already there:", apk, asset.get("download_count"), "downloads")
 
-    # شيل أي إصدار قديم لأُفق لسه من غير أي تحميل (نسخة اتستبدلت قبل ما تنزل)
+    # شيل الإصدارات القديمة اللي من غير أي تحميل، بس اسيب النسخة السابقة
+    # اللي قبل الحالية كنسخة رجوع (rollback)
     try:
         cur = tuple(int(x) for x in version.split("."))
+        older = []
         for rel in api("GET", "/repos/%s/releases?per_page=100" % REPO) or []:
             tag_old = rel.get("tag_name") or ""
             m = re.match(r"^ufuq-v(\d+(?:\.\d+)*)$", tag_old)
             if not m:
                 continue
-            if tuple(int(x) for x in m.group(1).split(".")) >= cur:
+            key = tuple(int(x) for x in m.group(1).split("."))
+            if key >= cur:
+                continue
+            older.append((key, rel))
+        older.sort(key=lambda kv: kv[0], reverse=True)
+        for i, (key, rel) in enumerate(older):
+            if i == 0:
+                print("keeping rollback release", rel.get("tag_name"))
                 continue
             counts = [int(a.get("download_count") or 0) for a in (rel.get("assets") or [])]
             if (not counts) or sum(counts) == 0:
                 api("DELETE", "/repos/%s/releases/%s" % (REPO, rel["id"]))
-                print("removed stale release", tag_old)
+                print("removed stale release", rel.get("tag_name"))
     except Exception as exc:  # noqa: BLE001
         print("cleanup skipped:", exc)
 

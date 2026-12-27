@@ -1,10 +1,10 @@
 {
- "versionCode": 10,
- "versionName": "1.1.0",
- "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/ufuq-v1.1.0/ufuq-1.1.0.apk",
- "sizeBytes": 4470682,
- "sha256": "e14358ebaf882b03c2fe66687b54b0c7ce21cfbb490fbe0dd4fec0cb46331617",
- "notes": "جديد في أُفق 1.1.0: محرّر صور بخطوط عربية وقوالب، محرّر فيديو يصدّر MP4 بالصوت، ١٦ صوت عربي، أفكار ومواضيع، مولّد صور مصغرة، وحفظ في المعرض.",
- "publishedAt": "2026-12-27T09:44:43+02:00",
+ "versionCode": 11,
+ "versionName": "1.2.0",
+ "url": "https://tabsira-app.github.io/ufuq/ufuq-1.2.0.apk",
+ "sizeBytes": 4487128,
+ "sha256": "1b08a31a30b28c4e8e87e8cdd89b8f7605e021bc6490a6b2aa3c94a21805f209",
+ "notes": "جديد في أُفق 1.2.0: شورتات من فيديو طويل، دبلجة، فيديو→بودكاست، جدولة وتذكير، أذكار بعدّاد، استوديو (دفعة ١٠ صور، بانر وأيقونة، مصغرة متحركة، خطة أسبوعية، تفريغ، رابط/مقال→مشاهد)، وصف المشاهد، وتصدير المشاريع.",
+ "publishedAt": "2026-12-27T09:51:59+02:00",
  "minSdk": 21
 }
