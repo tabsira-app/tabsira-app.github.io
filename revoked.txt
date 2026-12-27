@@ -13,3 +13,4 @@ tabsira 3.4.8
 tabsira 3.4.9
 tabsira 3.5.0
 tabsira 3.5.1
+tabsira 3.5.2

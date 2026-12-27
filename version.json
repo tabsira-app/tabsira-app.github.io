@@ -1,10 +1,10 @@
 {
-  "versionCode": 52,
-  "versionName": "3.5.2",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.5.2/tabsira-3.5.2.apk",
-  "sizeBytes": 9709215,
-  "sha256": "c74aeafd6d1f8fc0104408ceca958206958e6647c5c1aebec21c791acf60406c",
-  "notes": "تبصرة 3.5.2: المساعد رجع يشتغل فعلًا من غير أي إعداد من المستخدم — شيلنا طلب المفتاح خالص، والخدمة بقت على السيرفر.",
-  "publishedAt": "2026-12-27T18:20:00+02:00",
+  "versionCode": 54,
+  "versionName": "3.6.0",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.0/tabsira-3.6.0.apk",
+  "sizeBytes": 212511041,
+  "sha256": "9a99f5de7127ac97611334c769286cc24c67ca3178701539360df94a329b8b8b",
+  "notes": "تبصرة 3.6.0: لعبة الأسئلة الإسلامية ببنك ٥٦٬٢٢٠ سؤال، جولة ١٥ سؤال ومصدر لكل إجابة · قسم «صور إسلامية» جديد: ٥٧ صورة معمار ومساجد وسماء تنزّلها JPG وتشاركها · تواشيح وابتهالات و«قطوف من حدائق الإيمان» بتشتغل من غير إنترنت · زرار «شارك» لمشاركة التطبيق · الرئيسية بشكل جديد مع مبدّل الأشكال والوضع الآمن للأجهزة الضعيفة",
+  "publishedAt": "2026-12-27T23:40:00+02:00",
   "minSdk": 21
 }

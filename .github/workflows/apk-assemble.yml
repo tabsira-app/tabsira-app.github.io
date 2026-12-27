@@ -1,0 +1,66 @@
+name: تجميع APK من الأجزاء ورفعه كإصدار
+
+on:
+  push:
+    branches:
+      - "apk-parts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: جمّع الأجزاء وتحقق من البصمة
+        run: |
+          set -euo pipefail
+          cd apk-parts
+          python3 - <<'PY'
+          import json, hashlib, sys
+          m = json.load(open('manifest.json', encoding='utf-8'))
+          out = '/tmp/' + m['file']
+          h = hashlib.sha256()
+          n = 0
+          with open(out, 'wb') as w:
+              for p in m['parts']:
+                  b = open(p['name'], 'rb').read()
+                  ph = hashlib.sha256(b).hexdigest()
+                  if len(b) != p['size']:
+                      sys.exit('حجم الجزء غلط: %s (%d)' % (p['name'], len(b)))
+                  if ph != p['sha256']:
+                      sys.exit('بصمة الجزء غلط: %s' % p['name'])
+                  w.write(b); h.update(b); n += len(b)
+                  print('ok', p['name'], len(b))
+          if n != m['size']:
+              sys.exit('الحجم الكلي غلط: %d' % n)
+          if h.hexdigest() != m['sha256']:
+              sys.exit('بصمة الملف الكامل غلط: %s' % h.hexdigest())
+          print('الملف الكامل متحقق:', n, h.hexdigest())
+          PY
+
+      - name: ارفع الإصدار مع ملف الـAPK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          V=$(python3 -c "import json;print(json.load(open('apk-parts/manifest.json'))['version'])")
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "v$V" "/tmp/tabsira-$V.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "v$V" "/tmp/tabsira-$V.apk" --repo "$GITHUB_REPOSITORY" \
+              --target main --title "تبصرة $V" --notes-file apk-parts/notes.txt
+          fi
+          gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json tagName,assets
+
+      - name: امسح الفرع المؤقت
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
