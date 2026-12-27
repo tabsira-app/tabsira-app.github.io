@@ -1,10 +1,10 @@
 {
- "versionCode": 14,
- "versionName": "1.2.3",
- "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/ufuq-v1.2.3/ufuq-1.2.3.apk",
- "sizeBytes": 4492365,
- "sha256": "7bdd3a0d340614db9c7273bd4ad2bba9c902b89c9eebc67868a007e7cf6d1f20",
- "notes": "أُفق 1.2.3: التطبيق بقى يشتغل كامل من غير تسجيل — كل الأدوات المحلية جاهزة من أول فتحة. تسجيل جوجل اختياري وبس لما تحتاجه، وكل مستخدم بحسابه هو. وصفحة سياسة خصوصية جديدة.",
- "publishedAt": "2026-12-27T10:13:23+02:00",
+ "versionCode": 15,
+ "versionName": "1.2.4",
+ "url": "https://tabsira-app.github.io/ufuq/ufuq-1.2.4.apk",
+ "sizeBytes": 4500051,
+ "sha256": "676ed7884b0eea30f0035db45375970b9fbd46b4325c45aeb7f10df7653c48b0",
+ "notes": "أُفق 1.2.4: الذكاء الاصطناعي بقى شغال من غير أي تسجيل — الكتابة والأصوات والأفكار والتفريغ كلهم شغالين من أول فتحة. وزاد توليد الصور والصور المصغرة بالذكاء الاصطناعي.",
+ "publishedAt": "2026-12-27T10:42:22+02:00",
  "minSdk": 21
 }
