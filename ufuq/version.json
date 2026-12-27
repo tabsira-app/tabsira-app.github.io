@@ -1,7 +1,7 @@
 {
  "versionCode": 12,
  "versionName": "1.2.1",
- "url": "https://tabsira-app.github.io/ufuq/ufuq-1.2.1.apk",
+ "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/ufuq-v1.2.1/ufuq-1.2.1.apk",
  "sizeBytes": 4491648,
  "sha256": "5838a1ca02e3a3936eb86ff8e8472504e884727f5d049a827e762ab947956625",
  "notes": "أُفق 1.2.1: تصليحات استقرار — الرندر بقى يشتغل من غير ما يقفل من الذاكرة، ألوان سليمة على كل الأجهزة، القص بيبدأ من إطار سليم، الرندر يكمّل والشاشة مقفولة، التذكيرات بتظهر وبترجع بعد ريستارت الجهاز، والملفات بتبان في المعرض.",
