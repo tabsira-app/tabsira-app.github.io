@@ -1,10 +1,10 @@
-name: مسح إصدارات أُفق الملغية
+name: مسح الإصدارات الملغية
 
 on:
   push:
     branches: [main]
     paths:
-      - "ufuq/revoked.txt"
+      - "revoked.txt"
   workflow_dispatch:
 
 permissions:
@@ -21,11 +21,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          while read -r line; do
-            v=$(printf '%s' "$line" | tr -d '[:space:]')
-            [ -z "$v" ] && continue
-            case "$v" in \#*) continue ;; esac
-            tag="ufuq-v$v"
+          while read -r app ver rest; do
+            [ -z "$app" ] && continue
+            case "$app" in \#*) continue ;; esac
+            case "$app" in
+              ufuq) tag="ufuq-v$ver" ;;
+              tabsira) tag="v$ver" ;;
+              *) echo "skip unknown app: $app"; continue ;;
+            esac
             echo "revoking $tag"
             gh release delete "$tag" --yes --cleanup-tag || echo "no release or tag for $tag"
-          done < ufuq/revoked.txt
+          done < revoked.txt

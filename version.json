@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "versionCode": 35,
   "versionName": "3.3.2",
   "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.3.2/tabsira-3.3.2.apk",
@@ -6,5 +7,14 @@
   "sha256": "733cc732bee4ac8d09c028d1b16490c624f8427cbdf55665a35f1fdbaf411f64",
   "notes": "3.3.2 — مساعد ذكي جديد جوه التطبيق: شات عربي برد فوري، توليد صور، وأصوات، ومصادر، وحفظ الصور في المعرض.",
   "publishedAt": "2026-12-27T13:07:03+02:00",
+=======
+  "versionCode": 37,
+  "versionName": "3.3.4",
+  "url": "https://tabsira-app.github.io/tabsira-3.3.4.apk",
+  "sizeBytes": 9843281,
+  "sha256": "2c5bf6a34540028dd27e96c4c89f83cfed60ea06ccde3324430244b47649f725",
+  "notes": "3.3.4 — المساعد بقى يجيب مصادر حقيقية من النت (Tavily) ويعرض اللينكات تحت كل رد، ومفتاح المحرك الجديد شغال.",
+  "publishedAt": "2026-12-27T13:39:45+02:00",
+>>>>>>> 022916f (تبصرة 3.3.4 (versionCode 37) + إلغاء 3.3.2 + وركفلو إلغاء عام)
   "minSdk": 21
 }
