@@ -1,0 +1,31 @@
+name: مسح إصدارات أُفق الملغية
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ufuq/revoked.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: امسح الإصدارات الملغية
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          while read -r line; do
+            v=$(printf '%s' "$line" | tr -d '[:space:]')
+            [ -z "$v" ] && continue
+            case "$v" in \#*) continue ;; esac
+            tag="ufuq-v$v"
+            echo "revoking $tag"
+            gh release delete "$tag" --yes --cleanup-tag || echo "no release or tag for $tag"
+          done < ufuq/revoked.txt
