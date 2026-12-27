@@ -1,10 +1,10 @@
 {
- "versionCode": 20,
- "versionName": "1.2.9",
- "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/ufuq-v1.2.9/ufuq-1.2.9.apk",
- "sizeBytes": 5548352,
- "sha256": "34dee37326bfab92fbddd48cd8558b7e98f04e339e54a64af15c5ad673c7d404",
- "notes": "أُفق 1.2.9: كل الأصوات (٣٠ صوت + الإضافية) بمعاينة لكل واحد، وأقوى موديل أولًا، وقيود الشرع بقت في الكود نفسه.",
- "publishedAt": "2026-12-27T11:28:10+02:00",
+ "versionCode": 22,
+ "versionName": "1.2.11",
+ "url": "https://tabsira-app.github.io/ufuq/ufuq-1.2.11.apk",
+ "sizeBytes": 5552929,
+ "sha256": "171013661011abdf48aaf0348955654d6b9773bb57d5b32f4f6fbd06181a3cac",
+ "notes": "أُفق 1.2.11: ٩ حزم مهارات — كتابة سكربت، التحقق من المصدر، التوقيت، الاستايلات، المصغرات، العناوين، القيود الشرعية، قواعد الشغل، ومنهجية التنفيذ. وبتتحدّث لوحدها من غير نسخة جديدة.",
+ "publishedAt": "2026-12-27T11:29:39+02:00",
  "minSdk": 21
 }
