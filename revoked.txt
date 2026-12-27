@@ -2,4 +2,5 @@
 # التطبيق: ufuq أو tabsira — بيتشال الـrelease والـtag بتاع النسخة دي من GitHub
 ufuq 1.2.15
 ufuq 1.2.16
+ufuq 1.2.19
 tabsira 3.3.2
