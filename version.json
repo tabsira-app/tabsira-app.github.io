@@ -1,10 +1,10 @@
 {
-  "versionCode": 32,
-  "versionName": "3.2.0",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.2.0/tabsira-3.2.0.apk",
-  "sizeBytes": 55485651,
-  "sha256": "712ac86c4a2d52b4768904aa024312b9834bb5a2b01195e4170825f8485219de",
-  "notes": "تحديث جديد لتطبيق تبصرة: نسخة 3.2.0.",
-  "publishedAt": "2026-12-27T08:55:00+02:00",
+  "versionCode": 35,
+  "versionName": "3.3.2",
+  "url": "https://tabsira-app.github.io/tabsira-3.3.2.apk",
+  "sizeBytes": 9841748,
+  "sha256": "733cc732bee4ac8d09c028d1b16490c624f8427cbdf55665a35f1fdbaf411f64",
+  "notes": "3.3.2 — مساعد ذكي جديد جوه التطبيق: شات عربي برد فوري، توليد صور، وأصوات، ومصادر، وحفظ الصور في المعرض.",
+  "publishedAt": "2026-12-27T13:07:03+02:00",
   "minSdk": 21
 }
