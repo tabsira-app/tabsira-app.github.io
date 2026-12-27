@@ -1,10 +1,10 @@
 {
-  "versionCode": 37,
-  "versionName": "3.3.4",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.3.4/tabsira-3.3.4.apk",
-  "sizeBytes": 9843281,
-  "sha256": "2c5bf6a34540028dd27e96c4c89f83cfed60ea06ccde3324430244b47649f725",
-  "notes": "3.3.4 — المساعد بقى يجيب مصادر حقيقية من النت (Tavily) ويعرض اللينكات تحت كل رد، ومفتاح المحرك الجديد شغال.",
-  "publishedAt": "2026-12-27T13:39:45+02:00",
+  "versionCode": 38,
+  "versionName": "3.3.5",
+  "url": "https://tabsira-app.github.io/tabsira-3.3.5.apk",
+  "sizeBytes": 9843699,
+  "sha256": "073c5c1c5e773b9c31cca555217b7242a55e959273b0a0112790ed8a19bf31cf",
+  "notes": "3.3.5 — فتح المساعد أسرع بكتير، رسائل أوضح لما المفتاح مش متظبط، ومراجع الآيات بقت أزرار بتفتح صفحة الآية.",
+  "publishedAt": "2026-12-27T14:00:57+02:00",
   "minSdk": 21
 }
