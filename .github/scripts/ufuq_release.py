@@ -99,6 +99,10 @@ def main():
         print("release exists", tag)
 
     asset = next((a for a in (release.get("assets") or []) if a.get("name") == apk), None)
+    if asset is not None and asset.get("size") != os.path.getsize(apk_path):
+        print("asset differs in size (%s vs %s) — replacing it" % (asset.get("size"), os.path.getsize(apk_path)))
+        api("DELETE", "/repos/%s/releases/assets/%s" % (REPO, asset["id"]))
+        asset = None
     if asset is None:
         with open(apk_path, "rb") as f:
             payload = f.read()
