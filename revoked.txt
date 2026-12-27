@@ -9,3 +9,4 @@ ufuq 1.2.20
 tabsira 3.3.5
 tabsira 3.4.7
 ufuq 1.2.30
+tabsira 3.4.8

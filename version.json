@@ -1,10 +1,10 @@
 {
-  "versionCode": 48,
-  "versionName": "3.4.8",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.4.8/tabsira-3.4.8.apk",
+  "versionCode": 49,
+  "versionName": "3.4.9",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.4.9/tabsira-3.4.9.apk",
   "sizeBytes": 9713536,
-  "sha256": "bc1a169d0f318bd3609f9ac130338ac626dc9594c12889b34fbbca06367bf3f5",
-  "notes": "تبصرة 3.4.8: الكتب الثلاثة (الأربعون النووية، التمهيد في التجويد، زاد المستقنع) بقت مشكَّلة بالكامل، التشكيل من نسخ منشورة موثوقة والنص نفسه زي ما هو حرف بحرف · القايمة تحت ردود المساعد بقت تعرض المصادر المستشهد بيها بس · صلاحية USE_EXACT_ALARM اتشالت",
-  "publishedAt": "2026-12-27T17:05:00+02:00",
+  "sha256": "54d854bf29a2ac8cc53e9ddfbc4990175c95418e9ed0901c2866a49962e67e80",
+  "notes": "تبصرة 3.4.9: إصلاح توقف التطبيق عند اللمس: أي خطأ في التطبيق بقى بيظهر في شريط صغير بدل ما التطبيق يقفل، واسترجاع تلقائي لو النظام قفل صفحة الويب بسبب الذاكرة، ومساحة ذاكرة أكبر على الأجهزة القديمة.",
+  "publishedAt": "2026-12-27T17:45:00+02:00",
   "minSdk": 21
 }
