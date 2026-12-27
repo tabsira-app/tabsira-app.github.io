@@ -1,10 +1,10 @@
 {
-  "versionCode": 49,
-  "versionName": "3.4.9",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.4.9/tabsira-3.4.9.apk",
+  "versionCode": 50,
+  "versionName": "3.5.0",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.5.0/tabsira-3.5.0.apk",
   "sizeBytes": 9713536,
-  "sha256": "54d854bf29a2ac8cc53e9ddfbc4990175c95418e9ed0901c2866a49962e67e80",
-  "notes": "تبصرة 3.4.9: إصلاح توقف التطبيق عند اللمس: أي خطأ في التطبيق بقى بيظهر في شريط صغير بدل ما التطبيق يقفل، واسترجاع تلقائي لو النظام قفل صفحة الويب بسبب الذاكرة، ومساحة ذاكرة أكبر على الأجهزة القديمة.",
-  "publishedAt": "2026-12-27T17:45:00+02:00",
+  "sha256": "9da6f87c163bfda02706cd4b320bca30302210aee86ec507d7d4df4a86d7cec3",
+  "notes": "تبصرة 3.5.0: إصلاح مساعد الذكاء الاصطناعي: كان متوقف تمامًا بسبب مفتاح قديم، وبقى شغال ويرد فعلًا، ومعاه مسار احتياطي ورسالة واضحة لو الخدمة مشغولة.",
+  "publishedAt": "2026-12-27T17:58:00+02:00",
   "minSdk": 21
 }
