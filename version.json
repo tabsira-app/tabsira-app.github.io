@@ -1,7 +1,7 @@
 {
   "versionCode": 29,
   "versionName": "2.9.0",
-  "url": "https://tabsira-app.github.io/tabsira-2.9.0.apk",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v2.9.0/tabsira-2.9.0.apk",
   "sizeBytes": 55880864,
   "sha256": "ad273579e9c6f50da059c6a2b078abd2db2d25f32ed1a97302943f45dd9461d1",
   "notes": "التطبيق بقى مبيقفلش نفسه لما يحصل خطأ، بقى بيسجّله ويكمّل شغل بدل ما يقفل، ومعاه كمان الجرافيك الأخف والوضع الآمن اللي بيشتغل لوحده على الأجهزة القديمة.",
