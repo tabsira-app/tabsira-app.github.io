@@ -1,10 +1,10 @@
 {
-  "versionCode": 51,
-  "versionName": "3.5.1",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.5.1/tabsira-3.5.1.apk",
+  "versionCode": 52,
+  "versionName": "3.5.2",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.5.2/tabsira-3.5.2.apk",
   "sizeBytes": 9709215,
-  "sha256": "88871a3fef4e3c22751befef6a98acce3c80923c1f6467693c5f2f5a60ad29e4",
-  "notes": "تبصرة 3.5.1: بناء استقرار: أي انهيار بقى يظهر نصه على الشاشة بدل ما التطبيق يقفل، وشيلنا مكوّنات كانت بتزوّد احتمال القفل.",
-  "publishedAt": "2026-12-27T18:12:00+02:00",
+  "sha256": "c74aeafd6d1f8fc0104408ceca958206958e6647c5c1aebec21c791acf60406c",
+  "notes": "تبصرة 3.5.2: المساعد رجع يشتغل فعلًا من غير أي إعداد من المستخدم — شيلنا طلب المفتاح خالص، والخدمة بقت على السيرفر.",
+  "publishedAt": "2026-12-27T18:20:00+02:00",
   "minSdk": 21
 }
