@@ -1,7 +1,7 @@
 {
  "versionCode": 24,
  "versionName": "1.2.13",
- "url": "https://tabsira-app.github.io/ufuq/ufuq-1.2.13.apk",
+ "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/ufuq-v1.2.13/ufuq-1.2.13.apk",
  "sizeBytes": 6295793,
  "sha256": "9faadb3cb4590be2c791f04122a1d4aa652cb4a4ef7b4f933c3221ca72a5b362",
  "notes": "أُفق 1.2.13: مرفقات في الشات (صور/PDF/نص) وقراءتها، سيناريو كامل من الشات (نص → صوت → مشاهد وتوقيت → MP4 → مصغرة)، تحليل صورة مرجعية وألوان، حركة خفيفة بأربع أنماط، تصدير PDF، إعداد اللغة (عربي افتراضي)، وتعلّم في وقت الفراغ.",
