@@ -1,10 +1,10 @@
 {
-  "versionCode": 50,
-  "versionName": "3.5.0",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.5.0/tabsira-3.5.0.apk",
-  "sizeBytes": 9713536,
-  "sha256": "9da6f87c163bfda02706cd4b320bca30302210aee86ec507d7d4df4a86d7cec3",
-  "notes": "تبصرة 3.5.0: إصلاح مساعد الذكاء الاصطناعي: كان متوقف تمامًا بسبب مفتاح قديم، وبقى شغال ويرد فعلًا، ومعاه مسار احتياطي ورسالة واضحة لو الخدمة مشغولة.",
-  "publishedAt": "2026-12-27T17:58:00+02:00",
+  "versionCode": 51,
+  "versionName": "3.5.1",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.5.1/tabsira-3.5.1.apk",
+  "sizeBytes": 9709215,
+  "sha256": "88871a3fef4e3c22751befef6a98acce3c80923c1f6467693c5f2f5a60ad29e4",
+  "notes": "تبصرة 3.5.1: بناء استقرار: أي انهيار بقى يظهر نصه على الشاشة بدل ما التطبيق يقفل، وشيلنا مكوّنات كانت بتزوّد احتمال القفل.",
+  "publishedAt": "2026-12-27T18:12:00+02:00",
   "minSdk": 21
 }
