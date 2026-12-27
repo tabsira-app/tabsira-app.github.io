@@ -12,11 +12,12 @@
   },
   {
    "d": "2026-12-27",
-   "total": 28,
+   "total": 33,
    "by_asset": {
-    "tabsira-2.9.0.apk": 0,
-    "tabsira-2.8.0.apk": 0,
-    "tabsira-2.7.0.apk": 1,
+    "tabsira-3.0.0.apk": 0,
+    "tabsira-2.9.0.apk": 1,
+    "tabsira-2.8.0.apk": 2,
+    "tabsira-2.7.0.apk": 3,
     "tabsira-2.6.0.apk": 4,
     "tabsira-2.3.0.apk": 3,
     "tabsira-2.2.0.apk": 2,

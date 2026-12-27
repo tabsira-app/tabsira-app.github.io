@@ -1,7 +1,7 @@
 {
   "versionCode": 30,
   "versionName": "3.0.0",
-  "url": "https://tabsira-app.github.io/tabsira-3.0.0.apk",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.0.0/tabsira-3.0.0.apk",
   "sizeBytes": 55881377,
   "sha256": "9f4057689491c9b032ac0ea6e8e6ca669a77efdc280dda60d4d87c64594b4823",
   "notes": "نفس التطبيق، بس معاه شريط صغير على الشاشة بيوريك خطأ الجافاسكريبت أو الشبكة أول ما يحصل، ومعاه إصدار WebView وموديل الجهاز، عشان نعرف بالظبط إيه اللي بيوقف التطبيق على الأجهزة القديمة.",
