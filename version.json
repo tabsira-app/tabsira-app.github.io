@@ -1,10 +1,10 @@
 {
-  "versionCode": 68,
-  "versionName": "3.6.14",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.14/tabsira-3.6.14.apk",
+  "versionCode": 69,
+  "versionName": "3.6.15",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.15/tabsira-3.6.15.apk",
   "sizeBytes": 218184760,
-  "sha256": "ead2fffc5f8659c40cb85e8a4b4e011b42ae7a0f7afa029cf132f50a0033e4fa",
-  "notes": "تبصرة 3.6.14: خط Cairo في صفحات الكتب، وانزلاق متصل مع حفظ مكان الوقوف، وكارت «التلاوة والتسميع» في الرئيسية، وإصلاحات الوضع النهاري، ومشغّل موحّد للسحب، وكارت أذونات الأذان، وكارت «اغرس لغيرك»، و٣٦٠ سؤال سيرة وفقه، وكارت الدروس.",
-  "publishedAt": "2026-12-28T10:00:00+02:00",
+  "sha256": "5c2f802b2dc430c22c12d1bc48a399a91fa99d7bdc32ec0b6b78917d1e6454d8",
+  "notes": "تبصرة 3.6.15: تلاوة بقت قسم لوحدها بالمناظر، والكتب بقت درس درس بزر «التالي»، وعلامة حفظ الصفحة، وإصلاح التسميع وإذن المايك، واللغة الافتراضية عربي وتتغير من الإعدادات.",
+  "publishedAt": "2026-12-28T10:33:00+02:00",
   "minSdk": 21
 }
