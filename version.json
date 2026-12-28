@@ -1,10 +1,10 @@
 {
-  "versionCode": 65,
-  "versionName": "3.6.11",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.11/tabsira-3.6.11.apk",
-  "sizeBytes": 218094648,
-  "sha256": "0276459def93525577effb2ff2d8a15edeade743a91a2884e62af243de94003f",
-  "notes": "تبصرة 3.6.11: الوضع الليلي بقى الافتراضي من أول تشغيل، والمسابقة اتضاف لها أسئلة السيرة والفقه، وصوت المساعد بقى رجالي، وشاشة «تشغيل الأذان» تجهز صلاحيات الأذان والتطبيق مقفول.",
-  "publishedAt": "2026-12-28T08:15:00+02:00",
+  "versionCode": 67,
+  "versionName": "3.6.13",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.13/tabsira-3.6.13.apk",
+  "sizeBytes": 218098744,
+  "sha256": "1da9bbd73edcef4f50da952c96ae7275b55cc5839e5409723d02632fd6958c65",
+  "notes": "تبصرة 3.6.13: كارت مشغّل واحد للتلاوة والتواشيح والقطوف، وصف مناظر بيتلف بدون سكرول أفقي، وشريط تقدم بيتسحب بالإصبع، وبنك أسئلة السيرة والفقه، وصوت Charon الرجالي، وشاشة صلاحيات الأذان.",
+  "publishedAt": "2026-12-28T08:50:00+02:00",
   "minSdk": 21
 }
