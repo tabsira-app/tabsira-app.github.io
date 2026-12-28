@@ -1,10 +1,10 @@
 {
-  "versionCode": 82,
-  "versionName": "3.6.28",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.28/tabsira-3.6.28.apk",
-  "sizeBytes": 228420053,
-  "sha256": "8a38ac8fb21a94e676a77cc98ac27136add613e4ac8d92c46dafbb0cde5dbb41",
-  "notes": "• • ٢٧ صورة إسلامية جديدة (محراب، مقرنصات، أبواب، مساجد، مشربية، أقواس) — مكتبة الصور بقت ٩٢ صورة.\n• • ٦٢ سؤال جديد في اللعبة، وكل سؤال معاه مصدره — المخزون بقى ٤٢٢ سؤال.\n• • لو التطبيق قفل، بيفتح نفسه تاني في وضع خفيف بدل ما يقفل خالص.\n• • تحسينات أداء للأجهزة الضعيفة.",
-  "publishedAt": "2026-12-28T22:37:00+02:00",
+  "versionCode": 83,
+  "versionName": "3.6.29",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.29/tabsira-3.6.29.apk",
+  "sizeBytes": 230063101,
+  "sha256": "d4995459f4c0d936a06904e97931dde97d07ab4eda2377df6f8812f8f3c209ab",
+  "notes": "• ٨ صور إسلامية جديدة — المكتبة بقت ١٠٠ صورة.\n• ٣٥ سؤال جديد — المخزون بقى ٤٥٧ سؤال، كلهم بمصدرهم.\n• معرض الصور بقى بيعرض ٢٤ صورة في المرة بدل ١٠٠ مرة واحدة، وده بيقلل خطر إن التطبيق يقفل على الأجهزة القديمة.",
+  "publishedAt": "2026-12-28T22:43:00+02:00",
   "minSdk": 21
 }
