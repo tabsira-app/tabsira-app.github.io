@@ -1,10 +1,10 @@
 {
-  "versionCode": 78,
-  "versionName": "3.6.24",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.24/tabsira-3.6.24.apk",
-  "sizeBytes": 223109701,
-  "sha256": "986b0e8381c6fcc8d7ee0eb5dc312827486edfdfc785e707c5d60ee39bc3d6b1",
-  "notes": "• شاشة التلاوة: سطر المناظر بقى صف واحد بيتزحلق\n• إصلاح شاشة الأذان (الساعة هي البطل)\n• خلفيات حقيقية من غير فلتر لوني\n• المؤثرات مقفولة افتراضيًا\n• إعدادات نضيفة من غير تكرار الصور",
-  "publishedAt": "2026-12-28T17:02:00+02:00",
+  "versionCode": 79,
+  "versionName": "3.6.25",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.25/tabsira-3.6.25.apk",
+  "sizeBytes": 223060549,
+  "sha256": "86111f077345a31db0b092578ab68ab22ca91e803e5814dfb56f98dfd113ccfd",
+  "notes": "• إصلاح التسميع: تعرّف صوتي حقيقي + مقارنة بالكتابة شغالة في كل الأحوال\n• قسم الخلفية رجع لشكله القديم\n• التطبيق يفتح عربي",
+  "publishedAt": "2026-12-28T18:01:00+02:00",
   "minSdk": 21
 }
