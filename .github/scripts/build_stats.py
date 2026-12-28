@@ -275,6 +275,7 @@ def render(total, rows, today_delta, week_delta, now):
   <footer>
     <div><a href="../">صفحة التحميل</a> · <a href="https://github.com/{repo}/releases">صفحة الإصدارات على GitHub</a></div>
     <div>تبصرة · إحصاءات التحميل</div>
+    <div>التطبيق مدرج على <a href="https://www.appgeolist.com">AppGeoList</a></div>
   </footer>
 
 </div>
