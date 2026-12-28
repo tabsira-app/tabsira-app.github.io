@@ -1,10 +1,10 @@
 {
-  "versionCode": 67,
-  "versionName": "3.6.13",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.13/tabsira-3.6.13.apk",
-  "sizeBytes": 218098744,
-  "sha256": "1da9bbd73edcef4f50da952c96ae7275b55cc5839e5409723d02632fd6958c65",
-  "notes": "تبصرة 3.6.13: كارت مشغّل واحد للتلاوة والتواشيح والقطوف، وصف مناظر بيتلف بدون سكرول أفقي، وشريط تقدم بيتسحب بالإصبع، وبنك أسئلة السيرة والفقه، وصوت Charon الرجالي، وشاشة صلاحيات الأذان.",
-  "publishedAt": "2026-12-28T08:50:00+02:00",
+  "versionCode": 68,
+  "versionName": "3.6.14",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.14/tabsira-3.6.14.apk",
+  "sizeBytes": 218184760,
+  "sha256": "ead2fffc5f8659c40cb85e8a4b4e011b42ae7a0f7afa029cf132f50a0033e4fa",
+  "notes": "تبصرة 3.6.14: خط Cairo في صفحات الكتب، وانزلاق متصل مع حفظ مكان الوقوف، وكارت «التلاوة والتسميع» في الرئيسية، وإصلاحات الوضع النهاري، ومشغّل موحّد للسحب، وكارت أذونات الأذان، وكارت «اغرس لغيرك»، و٣٦٠ سؤال سيرة وفقه، وكارت الدروس.",
+  "publishedAt": "2026-12-28T10:00:00+02:00",
   "minSdk": 21
 }
