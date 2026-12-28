@@ -1,0 +1,32 @@
+{
+  "name": "تبصرة — مواقيت الصلاة والأذكار والمصحف",
+  "short_name": "تبصرة",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0a1723",
+  "theme_color": "#0a1723",
+  "description": "تبصرة تطبيق إسلامي مجاني للأندرويد: مواقيت الصلاة بالتوقيت المصري والأذان، أذكار الصباح والمساء بمصادرها، المصحف بالخط العثماني، وكتب علمية مشكَّلة، ومسابقة أسئلة إسلامية. تحميل مباشر لملف APK، الإصدار 3.6.15، 208.0 ميجابايت.",
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
