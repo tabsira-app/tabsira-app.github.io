@@ -1,10 +1,10 @@
 {
-  "versionCode": 92,
-  "versionName": "3.6.38",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.38/tabsira-3.6.38.apk",
-  "sizeBytes": 235537225,
-  "sha256": "f4e7cde1ce320ea89b6a82207130224dacd5dff8eb800ae3dc03edcb0ca94c36",
-  "notes": "• إصلاح حفظ ومشاركة صورة الآية، وظهور خلفية الإعدادات على كل الشاشات، واختفاء الصور بعد إعادة فتح التطبيق. وتحسين شكل صفحة «كيف تترك المعاصي» والإعدادات، وإضافة التفسير الميسر داخل المصحف، ومسبحة إلكترونية بأشكال وأهداف متعددة في قسم الأذكار، وزرار مسح لصاحب الصورة، وقسم «ادعم التطبيق».",
+  "versionCode": 102,
+  "versionName": "3.6.48",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.6.48/tabsira-3.6.48.apk",
+  "sizeBytes": 235545417,
+  "sha256": "163f8cff9e0a08e06c359e83d5aeb458d66a8cbc152e5c68f6831aad59f848cf",
+  "notes": "• الاستوديو داخل تبويب المساعد: تحويل النص إلى صوت، كتابة مقالات، وتوليد صور — كله داخل التطبيق. وقسم «ادعم التطبيق» برقم فودافون كاش وزرار تحويل مباشر. وتحسينات في مساحات اللمس وسرعة الاستجابة وإمكانية الوصول على كل الشاشات.",
   "publishedAt": null,
   "minSdk": 21
 }
