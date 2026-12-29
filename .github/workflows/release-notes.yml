@@ -1,0 +1,29 @@
+name: تحديث ملاحظات الإصدار
+
+on:
+  push:
+    branches:
+      - "release-notes/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: حدّث نص الإصدار
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release edit v3.7.9 --repo "$GITHUB_REPOSITORY" --notes-file release-notes/notes.txt
+          gh release view v3.7.9 --repo "$GITHUB_REPOSITORY" --json tagName,body | head -c 800
+      - name: امسح الفرع المؤقت
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
