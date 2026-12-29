@@ -67,9 +67,10 @@
   },
   {
    "d": "2026-12-29",
-   "total": 213,
+   "total": 214,
    "by_asset": {
-    "tabsira-3.6.31.apk": 10,
+    "tabsira-3.6.33.apk": 0,
+    "tabsira-3.6.31.apk": 11,
     "tabsira-3.6.29.apk": 7,
     "tabsira-3.6.28.apk": 6,
     "tabsira-3.6.27.apk": 8,
