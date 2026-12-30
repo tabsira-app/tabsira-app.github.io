@@ -113,6 +113,8 @@ def sb(method, path, body=None, headers=None):
         raise RuntimeError("Supabase %s %s -> %s %s" % (method, path.split("?")[0], e.code, detail))
 
 
+BATCH = 150
+STATS = {"written": 0, "skipped": 0, "skipped_batches": 0}
 COLS = set()
 
 
@@ -139,11 +141,49 @@ def probe_columns():
 
 
 def upsert(rows):
+    """Writes in small batches with retries; a batch that keeps failing is skipped, not fatal."""
     if not rows:
         return 0
-    sb("POST", "/rest/v1/videos?on_conflict=video_id", rows,
-       {"Prefer": "resolution=merge-duplicates,return=minimal"})
-    return len(rows)
+    written = 0
+    for i in range(0, len(rows), BATCH):
+        chunk = rows[i:i + BATCH]
+        ok = False
+        last = ""
+        for wait in (0, 2, 5, 10):
+            if wait:
+                time.sleep(wait)
+            try:
+                sb("POST", "/rest/v1/videos?on_conflict=video_id", chunk,
+                   {"Prefer": "resolution=merge-duplicates,return=minimal"})
+                ok = True
+                break
+            except Exception as e:
+                last = str(e)
+                retryable = any(c in last for c in ("429", "500", "502", "503", "504", "57014"))
+                if not retryable:
+                    break
+        if ok:
+            written += len(chunk)
+            STATS["written"] += len(chunk)
+        else:
+            STATS["skipped"] += len(chunk)
+            STATS["skipped_batches"] += 1
+            log("skipped %d rows: %s" % (len(chunk), last[:160]))
+    return written
+
+
+def unique_count():
+    """Exact row count of the catalogue, straight from PostgREST."""
+    h = {"apikey": SBS, "Prefer": "count=exact", "Range": "0-0"}
+    if SBS.startswith("eyJ"):
+        h["Authorization"] = "Bearer " + SBS
+    try:
+        req = urllib.request.Request(SB + "/rest/v1/videos?select=video_id", headers=h)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            cr = r.headers.get("Content-Range", "")
+        return cr.split("/")[-1] if "/" in cr else "?"
+    except Exception as e:
+        return "? (%s)" % str(e)[:60]
 
 
 def load_state():
@@ -365,6 +405,9 @@ def main():
     u2, v2 = pass_meta(a.meta_units, dry=False)
     log("meta pass: units", u2, "videos", v2)
     log("done. total units used", u1 + u2, "of", a.id_units + a.meta_units + 100)
+    log("rows written:", STATS["written"], "| rows skipped:", STATS["skipped"],
+        "in", STATS["skipped_batches"], "batches")
+    log("unique videos in table:", unique_count())
     return 0
 
 
