@@ -95,14 +95,22 @@ def api(path, units=1, **q):
 
 
 def sb(method, path, body=None, headers=None):
-    h = {"apikey": SBS, "Authorization": "Bearer " + SBS, "Content-Type": "application/json"}
+    # Supabase's new secret keys (sb_secret_...) go in `apikey` only. The Bearer header belongs to
+    # legacy JWT keys (eyJ...); sending it with a secret key is rejected with 403.
+    h = {"apikey": SBS, "Content-Type": "application/json"}
+    if SBS.startswith("eyJ"):
+        h["Authorization"] = "Bearer " + SBS
     if headers:
         h.update(headers)
     req = urllib.request.Request(SB + path, data=json.dumps(body).encode() if body is not None else None,
                                  headers=h, method=method)
-    with urllib.request.urlopen(req, timeout=90) as r:
-        raw = r.read().decode("utf-8", "ignore")
-        return json.loads(raw) if raw.strip() else []
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            raw = r.read().decode("utf-8", "ignore")
+            return json.loads(raw) if raw.strip() else []
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "ignore")[:300]
+        raise RuntimeError("Supabase %s %s -> %s %s" % (method, path.split("?")[0], e.code, detail))
 
 
 COLS = set()
@@ -120,6 +128,11 @@ def probe_columns():
             found.add(c)
         except Exception:
             pass
+    if not found:
+        # The probe itself failed (permissions, wrong key). Assume the schema we know exists and
+        # write only those columns, so a bad probe cannot make the run write unknown fields.
+        found = {"video_id", "channel_id", "channel_title", "title", "published_at", "thumbnail"}
+        log("column probe failed; falling back to the known schema:", ", ".join(sorted(found)))
     COLS = found
     log("videos columns:", ", ".join(sorted(found)))
     return found
