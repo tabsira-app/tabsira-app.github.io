@@ -32,10 +32,25 @@ SBS = os.environ.get("SB_SERVICE_KEY", "")
 
 # Big, trusted channels first (parent-approved order), then everything else in the catalog.
 PRIORITY = [
+    # 1) Qur'an first: full mushaf, recitations, tafsir-by-ayah channels.
+    ("UCrZNAOv_KBLfb-3TFgxIZqg", "إذاعة القرآن الكريم"),
+    ("UCzShkcuIDNuvrEG0RH4tvXA", "مصحف القرآن مصور مكتوب و مصاحف مقسمة ايات"),
+    ("UCOqFL5Uqe3MOts8L-0b-2eQ", "مصحف القرآن صوتي و فيديو"),
+    ("UCkdyjOzo6jkrM2tvC4pnx7A", "أجمل تلاوات القرآن الكريم"),
+    ("UCKzj1OiGvK5FNAF31oN9aGQ", "معاني و تفسير القرآن الكريم"),
+    ("UCepbfsR1CeIfY7enhQ7Cs4w", "قناة القرآن الكريم الجزائرية"),
+    ("UCZpQ8E962TlDCz_HsePVLbA", "أنا مسلم - I'm a Muslim"),
+    ("UCKg2dp4g9Y0VOmciYlwsR7g", "قناة المجد للقرآن الكريم"),
+    ("UCn8lMRYDANs_1yAL3iuw7_g", "إذاعة وقناة القرآن الكريم من الشارقة"),
+    ("UCR0gJmg3IZuyOA2qBfbXwkA", "ايات الرحمن Ayat Rahman"),
+    ("UC9ugVkTKP-M3mzLGi62MTBQ", "الهدى قرآن كريم"),
+    # 2) Qur'an radio stations, Cairo first.
+    ("UCksKK6CLiTpphgPs_1sf4pA", "إذاعة القرآن الكريم من القاهرة"),
+    ("UCoETJxkpBpS1WP2c2HRnoPQ", "إذاعة نــداء الإسلام"),
+    # 3) The sheikhs the user named, then the hand-verified channels.
     ("UCch6Y4YgssEzMa4Q5zw4xjw", "قناة الشيخ سمير مصطفى الرسمية"),
     ("UCwLgnvgp32d8bHtQljXqWeQ", "Alaa Hamed - علاء حامد"),
     ("UC_FFy2YxiElNMba-t-6VwTA", "أمجد سمير"),
-    ("UCSeRAGKRNUtpxhqSl8xeMDw", "تبصرة"),
     ("UCtF3YygTiodnYSw8vD3UJtQ", "قناة الشيخ محمد ابن عثيمين الرسمية"),
     ("UCi7vzSJrU3beV_6Sdgpowng", "العلامة الدكتور صالح الفوزان"),
     ("UCWSfNmixfPlKg9OCoqghwwg", "الشيخ عبد الرزاق البدر"),
@@ -43,6 +58,8 @@ PRIORITY = [
     ("UCdwmI3CAhNtmtr2Q8n44tlA", "محمد حسين يعقوب"),
     ("UCiiJRwQ0MUaQo8ZZuf18pPw", "القناة الرسمية لموقع سماحة الشيخ عبدالعزيز بن باز"),
     ("UCtOsU834bv-MbopdxHBeKZQ", "المختصر في تفسير القرآن الكريم"),
+    ("UCSeRAGKRNUtpxhqSl8xeMDw", "تبصرة"),
+    # 4) Everything else in the catalogue, largest first (channel_list() appends it).
 ]
 
 
