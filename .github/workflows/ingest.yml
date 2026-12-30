@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       id_units:
-        description: "id units (50 videos each)"
+        description: "id units (50 videos each). 0 = metadata only, skip the ids pass"
         default: "9000"
       meta_units:
-        description: "metadata units (50 videos each)"
+        description: "metadata units (50 videos each: description + duration)"
         default: "900"
   schedule:
     # 08:10 UTC = 10:10 Cairo, after the Pacific-midnight quota reset
@@ -28,9 +28,9 @@ jobs:
         with:
           python-version: "3.11"
 
-      # YouTube does not expose remaining quota, so ingest/quota.json is the ledger: it is restored
+      # YouTube does not expose remaining quota, so ingest/quota.json is the ledger: it comes back
       # from the previous run's artifact and the script caps itself at 10,000 units per UTC day.
-      - name: Restore ledger
+      - name: Restore state and ledger
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -42,10 +42,15 @@ jobs:
           YT_KEY: ${{ secrets.YT_INGEST_KEY }}
           SB_URL: ${{ secrets.SUPABASE_URL }}
           SB_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ID_UNITS: ${{ github.event.inputs.id_units || '9000' }}
+          META_UNITS: ${{ github.event.inputs.meta_units || '900' }}
         run: |
-          python3 ingest/ingest.py --run \
-            --id-units "${{ github.event.inputs.id_units || '9000' }}" \
-            --meta-units "${{ github.event.inputs.meta_units || '900' }}"
+          if [ "$ID_UNITS" = "0" ]; then
+            echo "id_units=0 -> metadata only"
+            python3 ingest/ingest.py --run --meta-only --meta-units "$META_UNITS"
+          else
+            python3 ingest/ingest.py --run --id-units "$ID_UNITS" --meta-units "$META_UNITS"
+          fi
 
       - name: Unique video count
         if: always()
@@ -54,17 +59,14 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import os, urllib.request
           url = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/videos?select=video_id"
-          req = urllib.request.Request(url, headers={
-              "apikey": os.environ["SUPABASE_ANON_KEY"],
-              "Authorization": "Bearer " + os.environ["SUPABASE_ANON_KEY"],
-              "Prefer": "count=exact", "Range": "0-0"})
-          with urllib.request.urlopen(req, timeout=60) as r:
+          h = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Prefer": "count=exact", "Range": "0-0"}
+          with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
               print("unique videos in table:", r.headers.get("Content-Range"))
           PY
 
-      - name: Keep resume state
+      - name: Keep state and ledger
         if: always()
         uses: actions/upload-artifact@v4
         with:
