@@ -84,6 +84,7 @@ APPS = [
         "footer_name": "تبصرة تيوب · إحصاءات التحميل",
         "footer_extra": "",
         "meta_app": "تبصرة تيوب",
+        "sort": "version",
         "counter_pages": ["tabsiratube/index.html", "tabsiratube/releases.html"],
         "notes": [
             "كل مرة حد بينزّل ملف الـAPK من صفحة الإصدارات بتتحسب هنا، والرقم جاي من GitHub مباشرة.",
@@ -111,6 +112,11 @@ def api(path):
     )
     with urllib.request.urlopen(req, timeout=45) as r:
         return json.load(r)
+
+
+def version_key(name):
+    m = re.search(r"(\d+(?:\.\d+)*)\.apk$", name or "", re.I)
+    return tuple(int(x) for x in m.group(1).split(".")) if m else ()
 
 
 def fmt_int(n):
@@ -198,6 +204,8 @@ def update_counters(pages, total):
 
 def run_app(app, now):
     total, rows, by_asset = collect(app["asset_prefix"])
+    if app.get("sort") == "version":
+        rows.sort(key=lambda r: version_key(r["name"]), reverse=True)
     today = now.date()
 
     snaps = load_history(app["out_dir"])
