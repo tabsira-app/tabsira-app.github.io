@@ -10,6 +10,9 @@ on:
       - "*.apk"
       - "index.html"
       - "version.json"
+      - "tabsiratube/download/*.apk"
+      - "tabsiratube/index.html"
+      - "tabsiratube/releases.html"
   release:
     types: [published, edited]
   workflow_dispatch:
@@ -28,12 +31,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: اربط ملف الـAPK بإصدار على GitHub وحوّل رابط التحميل عليه
+      - name: اربط كل ملف APK بإصدار على GitHub وحوّل روابط التحميل عليه
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/sync_release.py
 
-      - name: ابني صفحة إحصاءات التحميل
+      - name: ابني صفحات إحصاءات التحميل وحدّث العدّادات
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/build_stats.py
@@ -42,7 +45,7 @@ jobs:
         run: |
           git config user.name "tabsira-stats-bot"
           git config user.email "tabsira-stats-bot@users.noreply.github.com"
-          git add index.html version.json stats/index.html stats/history.json
+          git add -A -- index.html version.json stats tabsiratube
           if git diff --cached --quiet; then
             echo "لا يوجد تغيير"
             exit 0

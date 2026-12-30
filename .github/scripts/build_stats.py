@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""يبني صفحة إحصاءات التحميل (stats/index.html) وملف التاريخ (stats/history.json)
-من بيانات GitHub نفسها (عدد تحميلات ملفات الـAPK في صفحة الإصدارات).
+"""يبني صفحات إحصاءات التحميل من بيانات GitHub نفسها (عدد تحميلات ملفات
+الـAPK في صفحة الإصدارات)، ويحدّث رقم العدّاد في صفحات الموقع.
+
+نفس الصفحة لكل تطبيقات الموقع:
+  • تبصرة      — stats/index.html + stats/history.json
+  • تبصرة تيوب — tabsiratube/stats/index.html + tabsiratube/stats/history.json
+                 والرقم بيتحط كمان في tabsiratube/index.html وreleases.html
 
 بيشتغل جوه GitHub Actions، ومحتاج توكن فيه صلاحية قراءة الإصدارات
 (GITHUB_TOKEN المدمج كفاية).
@@ -11,6 +16,7 @@ import datetime
 import html
 import json
 import os
+import re
 import sys
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -19,12 +25,78 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "tabsira-app/tabsira-app.github.io")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TZ = ZoneInfo("Africa/Cairo")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-STATS_DIR = os.path.join(ROOT, "stats")
 
 MONTHS = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
     "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر",
 ]
+
+TUBE_ICON = (
+    "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
+    "viewBox='0 0 108 108'%3E%3Cpath fill='%23123247' d='M0,24A24,24 0 0 1 24,0H84A24,24 0 0 1 "
+    "108,24V84A24,24 0 0 1 84,108H24A24,24 0 0 1 0,84Z'/%3E%3Cpath fill='%23D9B15C' "
+    "d='M43,34 43,74 75,54Z'/%3E%3C/svg%3E\">"
+)
+
+APPS = [
+    {
+        "key": "tabsira",
+        "asset_prefix": "tabsira-",
+        "out_dir": "stats",
+        "title": "تبصرة · إحصاءات التحميل",
+        "heading": "إحصاءات التحميل",
+        "sub": "تطبيق تبصرة · الأرقام من GitHub نفسه، من غير أي وسيط",
+        "icon": '<link rel="icon" href="../assets/favicon.png" type="image/png">',
+        "font_css": "",
+        "body_font": '"Noto Naskh Arabic","Noto Sans Arabic","Droid Arabic Naskh","Segoe UI",Tahoma,Arial,sans-serif',
+        "back_href": "../",
+        "back_text": "صفحة التحميل",
+        "footer_name": "تبصرة · إحصاءات التحميل",
+        "footer_extra": '    <div>التطبيق مدرج على <a href="https://www.appgeolist.com">AppGeoList</a></div>\n',
+        "meta_app": "تطبيق تبصرة",
+        "counter_pages": [],
+        "notes": [
+            "كل مرة حد بينزّل ملف الـAPK من صفحة الإصدارات بتتحسب هنا، والرقم جاي من GitHub مباشرة.",
+            "لو نفس الشخص نزّل أكتر من مرة، بتتحسب كل مرة. يعني الرقم ده عدد التحميلات، وممكن يكون أكتر من عدد الأشخاص.",
+            "التحميلات اللي حصلت قبل ما ننقل الملف لصفحة الإصدارات (٢٦ ديسمبر ٢٠٢٦) مش محسوبة هنا، لأن الملف وقتها كان بيتحمّل من غير عدّاد.",
+            "GitHub بيجمّع الأرقام ويحدّثها كل ١٠ دقايق تقريباً، فممكن الرقم يظهر متأخر شوية.",
+            "العدّ بدأ ٢٦ ديسمبر ٢٠٢٦، فـ«النهارده» و«آخر ٧ أيام» بيساووا الإجمالي لحد ما تعدّي أول ٧ أيام.",
+            "الصفحة بتتحدث تلقائياً كل ٣ ساعات، وأول ما تنشر نسخة جديدة بتتحدث على طول.",
+        ],
+    },
+    {
+        "key": "tabsiratube",
+        "asset_prefix": "tabsiratube-",
+        "out_dir": "tabsiratube/stats",
+        "title": "تبصرة تيوب · إحصاءات التحميل",
+        "heading": "إحصاءات التحميل",
+        "sub": "تبصرة تيوب · الأرقام من GitHub نفسه، من غير أي وسيط",
+        "icon": TUBE_ICON,
+        "font_css": (
+            '@font-face{font-family:"Almarai";src:url("../assets/fonts/Almarai-Regular.ttf") '
+            'format("truetype");font-weight:400;font-display:swap}\n'
+            '@font-face{font-family:"Almarai";src:url("../assets/fonts/Almarai-Bold.ttf") '
+            'format("truetype");font-weight:700;font-display:swap}\n'
+        ),
+        "body_font": '"Almarai","Segoe UI",Tahoma,Arial,sans-serif',
+        "back_href": "../",
+        "back_text": "صفحة تحميل تبصرة تيوب",
+        "footer_name": "تبصرة تيوب · إحصاءات التحميل",
+        "footer_extra": "",
+        "meta_app": "تبصرة تيوب",
+        "counter_pages": ["tabsiratube/index.html", "tabsiratube/releases.html"],
+        "notes": [
+            "كل مرة حد بينزّل ملف الـAPK من صفحة الإصدارات بتتحسب هنا، والرقم جاي من GitHub مباشرة.",
+            "لو نفس الشخص نزّل أكتر من مرة، بتتحسب كل مرة. يعني الرقم ده عدد التحميلات، وممكن يكون أكتر من عدد الأشخاص.",
+            "التحميلات اللي حصلت قبل ٣٠ ديسمبر ٢٠٢٦ (قبل ما ننقل الملفات لصفحة الإصدارات) مش محسوبة هنا، لأن الملف وقتها كان بيتحمّل من غير عدّاد.",
+            "GitHub بيجمّع الأرقام ويحدّثها كل ١٠ دقايق تقريباً، فممكن الرقم يظهر متأخر شوية.",
+            "العدّ بدأ ٣٠ ديسمبر ٢٠٢٦، فـ«النهارده» و«آخر ٧ أيام» بيساووا الإجمالي لحد ما تعدّي أول ٧ أيام.",
+            "الصفحة بتتحدث تلقائياً كل ٣ ساعات، وأول ما تنشر نسخة جديدة بتتحدث على طول.",
+        ],
+    },
+]
+
+COUNTER_RE = re.compile(r'(<b class="n" data-dl-count>)([^<]*)(</b>)')
 
 
 def api(path):
@@ -63,7 +135,7 @@ def ar_datetime(dt):
     return "%s، %d:%02d %s" % (ar_date(dt), hour, dt.minute, suffix)
 
 
-def collect():
+def collect(asset_prefix):
     releases = api("/repos/%s/releases?per_page=100" % REPO)
     rows = []
     total = 0
@@ -77,8 +149,8 @@ def collect():
             name = asset.get("name") or ""
             if not name.lower().endswith(".apk"):
                 continue
-            # إحصاءات تبصرة بتحسب ملفات تبصرة بس — أُفق ليه إصداراته وصفحته لوحده
-            if not name.lower().startswith("tabsira-"):
+            # كل تطبيق ليه إصداراته وصفحته — كل صفحة بتحسب ملفات تطبيقها بس
+            if not name.lower().startswith(asset_prefix):
                 continue
             count = int(asset.get("download_count") or 0)
             total += count
@@ -97,8 +169,8 @@ def collect():
     return total, rows, by_asset
 
 
-def load_history():
-    path = os.path.join(STATS_DIR, "history.json")
+def load_history(out_dir):
+    path = os.path.join(ROOT, out_dir, "history.json")
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
@@ -108,12 +180,27 @@ def load_history():
         return []
 
 
-def main():
-    total, rows, by_asset = collect()
-    now = datetime.datetime.now(TZ)
+def update_counters(pages, total):
+    changed = []
+    for rel in pages:
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        new = COUNTER_RE.sub(lambda m: m.group(1) + fmt_int(total) + m.group(3), text)
+        if new != text:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+            changed.append(rel)
+    return changed
+
+
+def run_app(app, now):
+    total, rows, by_asset = collect(app["asset_prefix"])
     today = now.date()
 
-    snaps = load_history()
+    snaps = load_history(app["out_dir"])
     entry = {"d": today.isoformat(), "total": total, "by_asset": by_asset}
     snaps = [s for s in snaps if s.get("d") != entry["d"]]
     snaps.append(entry)
@@ -128,18 +215,23 @@ def main():
     older = [s for s in snaps if s["d"] <= week_ago]
     week_delta = (total - int(older[-1]["total"])) if older else total
 
-    os.makedirs(STATS_DIR, exist_ok=True)
-    with open(os.path.join(STATS_DIR, "history.json"), "w", encoding="utf-8") as f:
+    out_dir = os.path.join(ROOT, app["out_dir"])
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "history.json"), "w", encoding="utf-8") as f:
         json.dump({"snapshots": snaps}, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
-    page = render(total, rows, today_delta, week_delta, now)
-    with open(os.path.join(STATS_DIR, "index.html"), "w", encoding="utf-8") as f:
+    page = render(app, total, rows, today_delta, week_delta, now)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
-    print("total=%d assets=%d today=%s week=%s" % (total, len(rows), today_delta, week_delta))
+
+    changed = update_counters(app["counter_pages"], total)
+    print("%s: total=%d assets=%d today=%s week=%s counters=%s"
+          % (app["key"], total, len(rows), today_delta, week_delta,
+             ",".join(changed) or "-"))
 
 
-def render(total, rows, today_delta, week_delta, now):
+def render(app, total, rows, today_delta, week_delta, now):
     e = html.escape
 
     def delta(v):
@@ -161,24 +253,25 @@ def render(total, rows, today_delta, week_delta, now):
     else:
         table_rows = '      <tr><td colspan="4" class="empty">لسه مفيش ملفات مرفوعة في صفحة الإصدارات.</td></tr>'
 
+    notes = "\n".join("      <li>%s</li>" % e(n) for n in app["notes"])
 
     return """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تبصرة · إحصاءات التحميل</title>
-<meta name="description" content="عدد مرات تحميل تطبيق تبصرة، محدَّث تلقائياً من أرقام GitHub.">
+<title>{title}</title>
+<meta name="description" content="عدد مرات تحميل {meta_app}، محدَّث تلقائياً من أرقام GitHub.">
 <meta name="theme-color" content="#0d1512">
-<link rel="icon" href="../assets/favicon.png" type="image/png">
+{icon}
 <style>
-  html,body{{margin:0;padding:0}}
+  {font_css}html,body{{margin:0;padding:0}}
   html{{-webkit-text-size-adjust:100%}}
   body{{
     background:#0d1512;
     background-image:linear-gradient(180deg,#0b1a16 0%,#0d1512 40%,#0a120f 100%);
     color:#f5f8f6;
-    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Droid Arabic Naskh","Segoe UI",Tahoma,Arial,sans-serif;
+    font-family:{body_font};
     font-size:16px;
     line-height:1.8;
   }}
@@ -227,8 +320,8 @@ def render(total, rows, today_delta, week_delta, now):
 <div class="wrap">
 
   <section class="card">
-    <h1>إحصاءات التحميل</h1>
-    <p class="sub">تطبيق تبصرة · الأرقام من GitHub نفسه، من غير أي وسيط</p>
+    <h1>{heading}</h1>
+    <p class="sub">{sub}</p>
   </section>
 
   <section class="card total">
@@ -263,32 +356,44 @@ def render(total, rows, today_delta, week_delta, now):
   <section class="card">
     <h2>الرقم ده معناه إيه</h2>
     <ul class="notes">
-      <li>كل مرة حد بينزّل ملف الـAPK من صفحة الإصدارات بتتحسب هنا، والرقم جاي من GitHub مباشرة.</li>
-      <li>لو نفس الشخص نزّل أكتر من مرة، بتتحسب كل مرة. يعني الرقم ده عدد التحميلات، وممكن يكون أكتر من عدد الأشخاص.</li>
-      <li>التحميلات اللي حصلت قبل ما ننقل الملف لصفحة الإصدارات (٢٦ ديسمبر ٢٠٢٦) مش محسوبة هنا، لأن الملف وقتها كان بيتحمّل من غير عدّاد.</li>
-      <li>GitHub بيجمّع الأرقام ويحدّثها كل ١٠ دقايق تقريباً، فممكن الرقم يظهر متأخر شوية.</li>
-      <li>العدّ بدأ ٢٦ ديسمبر ٢٠٢٦، فـ«النهارده» و«آخر ٧ أيام» بيساووا الإجمالي لحد ما تعدّي أول ٧ أيام.</li>
-      <li>الصفحة بتتحدث تلقائياً كل ٣ ساعات، وأول ما تنشر نسخة جديدة بتتحدث على طول.</li>
+{notes}
     </ul>
   </section>
 
   <footer>
-    <div><a href="../">صفحة التحميل</a> · <a href="https://github.com/{repo}/releases">صفحة الإصدارات على GitHub</a></div>
-    <div>تبصرة · إحصاءات التحميل</div>
-    <div>التطبيق مدرج على <a href="https://www.appgeolist.com">AppGeoList</a></div>
-  </footer>
+    <div><a href="{back_href}">{back_text}</a> · <a href="https://github.com/{repo}/releases">صفحة الإصدارات على GitHub</a></div>
+    <div>{footer_name}</div>
+{footer_extra}  </footer>
 
 </div>
 </body>
 </html>
 """.format(
+        title=e(app["title"]),
+        meta_app=e(app["meta_app"]),
+        icon=app["icon"],
+        font_css=app["font_css"],
+        body_font=app["body_font"],
+        heading=e(app["heading"]),
+        sub=e(app["sub"]),
         total=fmt_int(total),
         updated=e(ar_datetime(now)),
         today=e(delta(today_delta)),
         week=e(delta(week_delta)),
         table_rows=table_rows,
+        notes=notes,
+        back_href=app["back_href"],
+        back_text=e(app["back_text"]),
         repo=e(REPO),
+        footer_name=e(app["footer_name"]),
+        footer_extra=app["footer_extra"],
     )
+
+
+def main():
+    now = datetime.datetime.now(TZ)
+    for app in APPS:
+        run_app(app, now)
 
 
 if __name__ == "__main__":
