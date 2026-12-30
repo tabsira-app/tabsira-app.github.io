@@ -1,0 +1,65 @@
+name: ingest
+
+on:
+  workflow_dispatch:
+    inputs:
+      id_units:
+        description: "id units (50 videos each)"
+        default: "9000"
+      meta_units:
+        description: "metadata units (50 videos each)"
+        default: "900"
+  schedule:
+    # 08:10 UTC = 10:10 Cairo, after the Pacific-midnight quota reset
+    - cron: "10 8 * * *"
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run ingest
+        env:
+          YT_KEY: ${{ secrets.YT_INGEST_KEY }}
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python3 ingest/ingest.py --run \
+            --id-units "${{ github.event.inputs.id_units || '9000' }}" \
+            --meta-units "${{ github.event.inputs.meta_units || '900' }}"
+
+      - name: Unique video count
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/videos?select=video_id"
+          req = urllib.request.Request(url, headers={
+              "apikey": os.environ["SUPABASE_ANON_KEY"],
+              "Authorization": "Bearer " + os.environ["SUPABASE_ANON_KEY"],
+              "Prefer": "count=exact", "Range": "0-0"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print("unique videos in table:", r.headers.get("Content-Range"))
+          PY
+
+      - name: Keep resume state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingest-state
+          path: ingest/state.json
+          if-no-files-found: ignore
+          retention-days: 30
