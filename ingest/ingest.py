@@ -23,6 +23,8 @@ import argparse, json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "state.json")
+QUOTA = os.path.join(HERE, "quota.json")
+DAILY_UNITS = 10000
 YT = "https://www.googleapis.com/youtube/v3/"
 KEY = os.environ.get("YT_KEY", "")
 SB = os.environ.get("SB_URL", "").rstrip("/")
@@ -45,13 +47,40 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def quota():
+    """Local ledger of today's unit spend: YouTube does not expose remaining quota."""
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    try:
+        q = json.load(open(QUOTA))
+    except Exception:
+        q = {}
+    if q.get("date") != today:
+        q = {"date": today, "used": 0}
+    return q
+
+
+def spend(units):
+    q = quota()
+    q["used"] = q.get("used", 0) + units
+    try:
+        json.dump(q, open(QUOTA, "w"))
+    except Exception:
+        pass
+
+
+def remaining_units():
+    return max(0, DAILY_UNITS - quota().get("used", 0))
+
+
 def api(path, units=1, **q):
     q["key"] = KEY
     url = YT + path + "?" + urllib.parse.urlencode(q)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(url, timeout=40) as r:
-                return json.load(r)
+                out = json.load(r)
+                spend(units)
+                return out
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "ignore")[:200]
             if e.code in (403, 429) and "quota" in body.lower():
@@ -74,6 +103,26 @@ def sb(method, path, body=None, headers=None):
     with urllib.request.urlopen(req, timeout=90) as r:
         raw = r.read().decode("utf-8", "ignore")
         return json.loads(raw) if raw.strip() else []
+
+
+COLS = set()
+
+
+def probe_columns():
+    """Ask PostgREST which columns the videos table really has, so a schema drift cannot break a run."""
+    global COLS
+    want = ["video_id", "channel_id", "channel_title", "title", "description",
+            "published_at", "thumbnail", "thumb", "duration_s", "meta_at"]
+    found = set()
+    for c in want:
+        try:
+            sb("GET", "/rest/v1/videos?select=%s&limit=0" % c)
+            found.add(c)
+        except Exception:
+            pass
+    COLS = found
+    log("videos columns:", ", ".join(sorted(found)))
+    return found
 
 
 def upsert(rows):
@@ -177,11 +226,16 @@ def pass_ids(channels, id_units, st, dry=False):
                 vid = rid.get("videoId", "")
                 if not vid:
                     continue
-                rows.append({
+                row = {
                     "video_id": vid, "channel_id": cid, "channel_title": s.get("channelTitle") or name,
                     "title": s.get("title", ""), "published_at": s.get("publishedAt"),
-                    "thumb": ((s.get("thumbnails") or {}).get("medium") or {}).get("url"),
-                })
+                }
+                turl = ((s.get("thumbnails") or {}).get("medium") or {}).get("url")
+                if not COLS or "thumbnail" in COLS:
+                    row["thumbnail"] = turl
+                elif "thumb" in COLS:
+                    row["thumb"] = turl
+                rows.append(row)
             if not dry:
                 upsert(rows)
             videos += len(rows)
@@ -200,8 +254,9 @@ def pass_meta(meta_units, dry=False):
     units = 0
     done = 0
     while units < meta_units:
+        marker = "meta_at" if (not COLS or "meta_at" in COLS) else "description"
         try:
-            need = sb("GET", "/rest/v1/videos?select=video_id&meta_at=is.null&limit=50")
+            need = sb("GET", "/rest/v1/videos?select=video_id&%s=is.null&limit=50" % marker)
         except Exception as e:
             log("supabase read failed", e)
             break
@@ -221,8 +276,12 @@ def pass_meta(meta_units, dry=False):
         for it in d.get("items", []):
             cd = it.get("contentDetails") or {}
             sn = it.get("snippet") or {}
-            rows.append({"video_id": it["id"], "description": (sn.get("description") or "")[:4000],
-                         "duration_s": iso_dur(cd.get("duration", "")), "meta_at": now})
+            row = {"video_id": it["id"], "description": (sn.get("description") or "")[:4000]}
+            if not COLS or "duration_s" in COLS:
+                row["duration_s"] = iso_dur(cd.get("duration", ""))
+            if not COLS or "meta_at" in COLS:
+                row["meta_at"] = now
+            rows.append(row)
         if not dry:
             upsert(rows)
         done += len(rows)
@@ -265,7 +324,11 @@ def main():
     if a.plan or not a.run:
         print("channels total      :", len(channels))
         print("channels not done   :", len(pending))
+        rem = remaining_units()
+        eff = max(0, min(a.id_units, rem - a.meta_units - 100))
+        print("quota used today    :", quota().get("used", 0), "of", DAILY_UNITS, "| remaining", rem)
         print("id budget           :", a.id_units, "units =", a.id_units * 50, "videos")
+        print("effective today     :", eff, "id units =", eff * 50, "videos (after meta + 100 reserve)")
         print("meta budget         :", a.meta_units, "units =", a.meta_units * 50, "videos enriched")
         print("resume state        :", STATE, "(exists)" if os.path.exists(STATE) else "(new)")
         print("credentials         :", "env OK" if (KEY and SB and SBS) else "MISSING (YT_KEY/SB_URL/SB_SERVICE_KEY)")
@@ -275,7 +338,14 @@ def main():
     if not (KEY and SB and SBS):
         sys.exit("set YT_KEY, SB_URL and SB_SERVICE_KEY")
 
+    rem = remaining_units()
+    a.id_units = max(0, min(a.id_units, rem - a.meta_units - 100))
+    if a.id_units <= 0:
+        log("no quota left today; nothing to do (resets at Pacific midnight)")
+        return 0
     t0 = time.time()
+    probe_columns()
+    log("today's id budget after the ledger:", a.id_units, "units =", a.id_units * 50, "videos")
     log("starting: channels pending", len(pending))
     u1, v1 = pass_ids(pending, a.id_units, st, dry=False)
     log("ids pass: units", u1, "videos", v1, "elapsed", int(time.time() - t0), "s")
