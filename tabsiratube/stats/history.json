@@ -2,10 +2,10 @@
  "snapshots": [
   {
    "d": "2026-12-30",
-   "total": 8,
+   "total": 14,
    "by_asset": {
-    "tabsiratube-1.0.7.apk": 0,
-    "tabsiratube-1.0.6.apk": 0,
+    "tabsiratube-1.0.7.apk": 3,
+    "tabsiratube-1.0.6.apk": 3,
     "tabsiratube-1.0.5.apk": 2,
     "tabsiratube-1.0.4.apk": 2,
     "tabsiratube-1.0.3.apk": 1,
