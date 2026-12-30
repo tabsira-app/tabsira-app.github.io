@@ -32,6 +32,10 @@ SBS = os.environ.get("SB_SERVICE_KEY", "")
 
 # Big, trusted channels first (parent-approved order), then everything else in the catalog.
 PRIORITY = [
+    ("UCch6Y4YgssEzMa4Q5zw4xjw", "قناة الشيخ سمير مصطفى الرسمية"),
+    ("UCwLgnvgp32d8bHtQljXqWeQ", "Alaa Hamed - علاء حامد"),
+    ("UC_FFy2YxiElNMba-t-6VwTA", "أمجد سمير"),
+    ("UCSeRAGKRNUtpxhqSl8xeMDw", "تبصرة"),
     ("UCtF3YygTiodnYSw8vD3UJtQ", "قناة الشيخ محمد ابن عثيمين الرسمية"),
     ("UCi7vzSJrU3beV_6Sdgpowng", "العلامة الدكتور صالح الفوزان"),
     ("UCWSfNmixfPlKg9OCoqghwwg", "الشيخ عبد الرزاق البدر"),
@@ -39,7 +43,6 @@ PRIORITY = [
     ("UCdwmI3CAhNtmtr2Q8n44tlA", "محمد حسين يعقوب"),
     ("UCiiJRwQ0MUaQo8ZZuf18pPw", "القناة الرسمية لموقع سماحة الشيخ عبدالعزيز بن باز"),
     ("UCtOsU834bv-MbopdxHBeKZQ", "المختصر في تفسير القرآن الكريم"),
-    ("UCSeRAGKRNUtpxhqSl8xeMDw", "تبصرة"),
 ]
 
 
@@ -357,6 +360,7 @@ def main():
     ap.add_argument("--id-units", type=int, default=9000)
     ap.add_argument("--meta-units", type=int, default=900)
     ap.add_argument("--max-seconds", type=int, default=0, help="stop after N seconds (0 = no limit)")
+    ap.add_argument("--meta-only", action="store_true", help="skip the ids pass; only fill description+duration")
     ap.add_argument("--dry-run", action="store_true", help="call the API for real but write nothing (no Supabase needed)")
     a = ap.parse_args()
 
@@ -400,7 +404,11 @@ def main():
     probe_columns()
     log("today's id budget after the ledger:", a.id_units, "units =", a.id_units * 50, "videos")
     log("starting: channels pending", len(pending))
-    u1, v1 = pass_ids(pending, a.id_units, st, dry=False)
+    if a.meta_only:
+        u1, v1 = 0, 0
+        log("meta-only run: skipping the ids pass")
+    else:
+        u1, v1 = pass_ids(pending, a.id_units, st, dry=False)
     log("ids pass: units", u1, "videos", v1, "elapsed", int(time.time() - t0), "s")
     u2, v2 = pass_meta(a.meta_units, dry=False)
     log("meta pass: units", u2, "videos", v2)
