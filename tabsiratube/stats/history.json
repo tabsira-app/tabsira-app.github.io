@@ -18,9 +18,9 @@
   },
   {
    "d": "2026-12-31",
-   "total": 103,
+   "total": 107,
    "by_asset": {
-    "tabsiratube-1.8.4.apk": 0,
+    "tabsiratube-1.8.4.apk": 4,
     "tabsiratube-1.8.3.apk": 5,
     "tabsiratube-1.8.0.apk": 2,
     "tabsiratube-1.7.5.apk": 5,
