@@ -10,7 +10,9 @@ on:
         description: "metadata units (50 videos each: description + duration)"
         default: "900"
   schedule:
-    # 08:10 UTC = 10:10 Cairo, after the Pacific-midnight quota reset
+    # 08:10 UTC = 10:10 Cairo, after the Pacific-midnight quota reset.
+    # Scheduled runs do the ids pass only (5000 units); the metadata pass runs as a
+    # separate manual dispatch with id_units=0 and meta_units=3942.
     - cron: "10 8 * * *"
 
 concurrency:
@@ -42,8 +44,8 @@ jobs:
           YT_KEY: ${{ secrets.YT_INGEST_KEY }}
           SB_URL: ${{ secrets.SUPABASE_URL }}
           SB_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          ID_UNITS: ${{ github.event.inputs.id_units || '9000' }}
-          META_UNITS: ${{ github.event.inputs.meta_units || '900' }}
+          ID_UNITS: ${{ github.event.inputs.id_units || '5000' }}
+          META_UNITS: ${{ github.event.inputs.meta_units || '0' }}
         run: |
           if [ "$ID_UNITS" = "0" ]; then
             echo "id_units=0 -> metadata only"
