@@ -250,6 +250,25 @@ def channel_list(path):
     return out
 
 
+def table_has(cid):
+    """True when the table already holds at least one of this channel's videos.
+
+    The resume state lives in a run artifact, so it can go missing; when it does, the walk used to
+    start over and pay a unit per 50 videos for rows that were already there. One cheap existence
+    query per unknown channel keeps that from costing quota. A failed query answers False, so the
+    channel is walked normally rather than skipped by mistake.
+    """
+    h = {"apikey": SBS}
+    if SBS.startswith("eyJ"):
+        h["Authorization"] = "Bearer " + SBS
+    q = "/rest/v1/videos?select=video_id&channel_id=eq." + urllib.parse.quote(cid) + "&limit=1"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(SB + q, headers=h), timeout=20) as r:
+            return bool(json.loads(r.read().decode("utf-8", "ignore") or "[]"))
+    except Exception:
+        return False
+
+
 def pass_ids(channels, id_units, st, dry=False):
     """Walk uploads playlists until the unit budget is spent or every channel is done."""
     units = 0
@@ -261,6 +280,14 @@ def pass_ids(channels, id_units, st, dry=False):
             break
         ch = st.setdefault(cid, {"token": None, "videos": 0, "done": False, "name": name})
         if ch.get("done"):
+            continue
+        if not ch.get("videos") and not ch.get("in_table") and table_has(cid):
+            # Already collected, even though this state file has no record of it. Skipping is free;
+            # walking it again would spend a unit per 50 videos to rewrite rows that exist.
+            ch["done"] = True
+            ch["in_table"] = True
+            save_state(st)
+            log("already in table", name or cid, "- skipped, no units spent")
             continue
         if units >= id_units:
             log("id budget spent; stopping")
