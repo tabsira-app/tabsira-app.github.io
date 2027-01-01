@@ -30,14 +30,32 @@ jobs:
         with:
           python-version: "3.11"
 
-      # YouTube does not expose remaining quota, so ingest/quota.json is the ledger: it comes back
-      # from the previous run's artifact and the script caps itself at 10,000 units per UTC day.
+      # YouTube does not expose remaining quota, so ingest/quota.json is the ledger, and
+      # ingest/state.json is the channel cursor. Both must come back from the previous run.
+      # actions/download-artifact@v4 without a run-id only looks at the CURRENT run, which has no
+      # artifact yet, so the restore always failed silently and every run restarted from the first
+      # channel: 5000 units bought ~500 new videos because the same channels were walked again.
+      # Fetch the newest ingest-state artifact from a previous run through the API instead.
       - name: Restore state and ledger
-        uses: actions/download-artifact@v4
         continue-on-error: true
-        with:
-          name: ingest-state
-          path: ingest/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ingest
+          id=$(gh api "/repos/${{ github.repository }}/actions/artifacts?name=ingest-state&per_page=1" --jq '.artifacts[0].id // empty' || true)
+          if [ -z "$id" ]; then
+            echo "no previous ingest-state artifact yet; starting from the first channel"
+            exit 0
+          fi
+          echo "restoring ingest-state from artifact $id"
+          gh api "/repos/${{ github.repository }}/actions/artifacts/$id/zip" > /tmp/ingest-state.zip
+          unzip -o -j /tmp/ingest-state.zip -d ingest/
+          ls -l ingest/
+          if [ -f ingest/state.json ]; then
+            python3 -c "import json; st=json.load(open('ingest/state.json')); print('restored state: channels known', len(st), '| done', sum(1 for c in st.values() if c.get('done')))"
+          else
+            echo "artifact had no state.json; starting from the first channel"
+          fi
 
       - name: Run ingest
         env:
@@ -93,6 +111,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ingest-state
+          overwrite: true
           path: |
             ingest/state.json
             ingest/quota.json
