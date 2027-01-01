@@ -1,6 +1,6 @@
 {
- "version": "1.9.4",
- "code": 98,
- "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/tube-v1.9.4/tabsiratube-1.9.4.apk",
- "notes": "تشغيل الفيديو جوه التطبيق من صفحة يوتيوب نفسها بدل الـembed، مع بدائل تلقائية لو مفتحش، ودعم الفيديوهات المستضافة عندنا"
+ "version": "1.9.5",
+ "code": 99,
+ "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/tube-v1.9.5/tabsiratube-1.9.5.apk",
+ "notes": "تشغيل الفيديو بقى بمشغّل مدمج بدل صفحة يوتيوب جوه التطبيق، مع فحص روابط البث قبل التشغيل وبدائل تلقائية"
 }
