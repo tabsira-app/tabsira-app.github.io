@@ -1,6 +1,6 @@
 {
- "version": "1.9.2",
- "code": 96,
- "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/tube-v1.9.2/tabsiratube-1.9.2.apk",
- "notes": "إصلاح شريط التحكم المكرر في المشغّل + تسجيل الدخول بجوجل + شبكة الفيديوهات المقترحة ٣/٢"
+ "version": "1.9.4",
+ "code": 98,
+ "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/tube-v1.9.4/tabsiratube-1.9.4.apk",
+ "notes": "تشغيل الفيديو جوه التطبيق من صفحة يوتيوب نفسها بدل الـembed، مع بدائل تلقائية لو مفتحش، ودعم الفيديوهات المستضافة عندنا"
 }
