@@ -406,6 +406,76 @@ def iso_dur(s):
     return h * 3600 + mi * 60 + se
 
 
+def pass_playlists(cid, budget, dry=False):
+    """Walk the channel's own playlists instead of its uploads playlist.
+
+    playlistItems stops at 20,000 items on one playlist, so a big channel's older videos are
+    unreachable through uploads. The same channel's playlists hold many of them and cost the same
+    unit per 50 videos, which makes this the only affordable way past the ceiling.
+    """
+    units = 0
+    videos = 0
+    seen = set()
+    playlists = []
+    token = ""
+    while units < budget:
+        q = dict(part="contentDetails,snippet", channelId=cid, maxResults=50)
+        if token:
+            q["pageToken"] = token
+        d = api("playlists", **q)
+        units += 1
+        for it in d.get("items") or []:
+            sn = it.get("snippet") or {}
+            playlists.append((it["id"], sn.get("title") or "",
+                              (it.get("contentDetails") or {}).get("itemCount") or 0))
+        token = d.get("nextPageToken") or ""
+        if not token:
+            break
+    log("playlists found:", len(playlists), "| units", units)
+    for pid, title, count in playlists:
+        if units >= budget:
+            break
+        ptoken = ""
+        while units < budget:
+            q = dict(part="snippet", maxResults=50, playlistId=pid)
+            if ptoken:
+                q["pageToken"] = ptoken
+            try:
+                d = api("playlistItems", **q)
+            except SystemExit:
+                raise
+            except Exception as e:
+                log("playlist page error", title or pid, e)
+                break
+            units += 1
+            rows = []
+            for it in d.get("items") or []:
+                s = it.get("snippet") or {}
+                rid = s.get("resourceId") or {}
+                vid = rid.get("videoId", "")
+                if not vid or vid in seen:
+                    continue
+                seen.add(vid)
+                row = {"video_id": vid, "channel_id": cid,
+                       "channel_title": s.get("channelTitle") or "",
+                       "title": s.get("title", ""), "published_at": s.get("publishedAt")}
+                turl = ((s.get("thumbnails") or {}).get("medium") or {}).get("url")
+                if not COLS or "thumbnail" in COLS:
+                    row["thumbnail"] = turl
+                elif "thumb" in COLS:
+                    row["thumb"] = turl
+                rows.append(row)
+            if not dry:
+                upsert(rows)
+            videos += len(rows)
+            ptoken = d.get("nextPageToken") or ""
+            if not ptoken:
+                break
+        log("playlist done", title or pid, "| collected", videos, "| units", units)
+    log("playlist fill: units", units, "videos", videos)
+    return units, videos
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="store_true", help="actually write to Supabase")
@@ -416,6 +486,8 @@ def main():
     ap.add_argument("--max-seconds", type=int, default=0, help="stop after N seconds (0 = no limit)")
     ap.add_argument("--meta-only", action="store_true", help="skip the ids pass; only fill description+duration")
     ap.add_argument("--dry-run", action="store_true", help="call the API for real but write nothing (no Supabase needed)")
+    ap.add_argument("--playlist-channel", default="", help="channel id: walk this channel's own playlists instead of the normal pass")
+    ap.add_argument("--playlist-units", type=int, default=0, help="unit budget for --playlist-channel")
     a = ap.parse_args()
 
     channels = channel_list(a.channels)
@@ -448,6 +520,15 @@ def main():
 
     if not (KEY and SB and SBS):
         sys.exit("set YT_KEY, SB_URL and SB_SERVICE_KEY")
+
+    if a.playlist_channel and a.playlist_units > 0:
+        before = unique_count()
+        log("playlist fill start", a.playlist_channel, "| budget", a.playlist_units, "| table now", before)
+        probe_columns()
+        u, v = pass_playlists(a.playlist_channel, a.playlist_units)
+        after = unique_count()
+        log("playlist fill end: units", u, "videos fetched", v, "| table", before, "->", after)
+        return 0
 
     rem = remaining_units()
     a.id_units = max(0, min(a.id_units, rem - a.meta_units - 100))
