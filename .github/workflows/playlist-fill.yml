@@ -1,0 +1,37 @@
+name: playlist-fill
+
+# One-off measurement: walk a capped channel's own playlists to see how many of its videos older
+# than the uploads-playlist ceiling of 20,000 are reachable at the normal price (1 unit per 50).
+# playlistItems stops at 20,000 items on a single playlist; a channel's own playlists go further.
+on:
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: "channel id to walk (its own playlists, not the uploads playlist)"
+        required: true
+      units:
+        description: "unit budget"
+        default: "300"
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run playlist fill
+        env:
+          YT_KEY: ${{ secrets.YT_INGEST_KEY }}
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python3 ingest/ingest.py --playlist-channel "${{ github.event.inputs.channel_id }}" --playlist-units "${{ github.event.inputs.units }}"
