@@ -28,6 +28,24 @@ jobs:
         with:
           python-version: "3.11"
 
+      # This run spends units too, so it has to work off the same ledger as the daily ingest.
+      # Without this, its spend stayed invisible and the next run thought it had quota it did not.
+      - name: Restore state and ledger
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ingest
+          id=$(gh api "/repos/${{ github.repository }}/actions/artifacts?name=ingest-state&per_page=1" --jq '.artifacts[0].id // empty' || true)
+          if [ -z "$id" ]; then
+            echo "no previous ingest-state artifact; the ledger starts empty"
+            exit 0
+          fi
+          echo "restoring ingest-state from artifact $id"
+          gh api "/repos/${{ github.repository }}/actions/artifacts/$id/zip" > /tmp/ingest-state.zip
+          unzip -o -j /tmp/ingest-state.zip -d ingest/
+          ls -l ingest/
+
       - name: Run playlist fill
         env:
           YT_KEY: ${{ secrets.YT_INGEST_KEY }}
@@ -35,3 +53,17 @@ jobs:
           SB_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           python3 ingest/ingest.py --run --playlist-channel "${{ github.event.inputs.channel_id }}" --playlist-units "${{ github.event.inputs.units }}"
+
+      # Only write the artifact back when the state came back with it: a partial artifact would
+      # replace the daily run's channel cursor with nothing.
+      - name: Keep state and ledger
+        if: always() && hashFiles('ingest/state.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingest-state
+          overwrite: true
+          path: |
+            ingest/state.json
+            ingest/quota.json
+          if-no-files-found: ignore
+          retention-days: 30
