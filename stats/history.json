@@ -234,7 +234,7 @@
    "d": "2027-01-01",
    "total": 345,
    "by_asset": {
-    "tabsira-3.9.2.apk": 3,
+    "tabsira-3.9.2.apk": 6,
     "tabsira-3.8.9.apk": 10,
     "tabsira-3.8.8.apk": 2,
     "tabsira-3.8.7.apk": 2,
@@ -284,8 +284,7 @@
     "tabsira-2.1.0.apk": 4,
     "tabsira-2.0.9.apk": 3,
     "tabsira-2.0.8.apk": 4,
-    "tabsira-2.0.7.apk": 5,
-    "tabsira-2.0.6.apk": 3
+    "tabsira-2.0.7.apk": 5
    }
   }
  ]
