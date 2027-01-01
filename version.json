@@ -1,10 +1,10 @@
 {
-  "versionCode": 128,
-  "versionName": "3.9.2",
-  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.9.2/tabsira-3.9.2.apk",
-  "sizeBytes": 202847299,
-  "sha256": "5481837bbb9f3abd1e492ac7b75c9189bb5c8aafc15589ecca2aec2b88c3f7d9",
-  "notes": "• خلفيات ومناظر متحركة جديدة في كل الأقسام (الرئيسية، الأذكار، التلاوة، تواشيح وابتهالات، قطوف).\n• 399 فيديو من بلاي ليست «قطوف من حدائق الإيمان» جوه قسم قطوف.\n• إصلاح توقف المناظر على التابلت.",
+  "versionCode": 130,
+  "versionName": "3.9.4",
+  "url": "https://github.com/tabsira-app/tabsira-app.github.io/releases/download/v3.9.4/tabsira-3.9.4.apk",
+  "sizeBytes": 264937818,
+  "sha256": "d6c56053993523ccd8a6348fd2f8f9927195195a154ccc48514822fa26abe902",
+  "notes": "• قسم قطوف بقى صوت أوفلاين كامل — ١٣ حلقة من برنامج قطوف من حدائق الإيمان بجودة أوضح ومستوى صوت موحّد، شغال من غير نت.\n• التسميع على صفحة المصحف نفسها: الآيات مخفية والكلمات بتظهر كلمة كلمة في مكانها مع القراءة.\n• حساسية كشف التلاوة اتظبطت — مابقتش تعدّي غلطة حرف، وبتقبل فروق المد والهاء.",
   "publishedAt": null,
   "minSdk": 21
 }
