@@ -34,4 +34,4 @@ jobs:
           SB_URL: ${{ secrets.SUPABASE_URL }}
           SB_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
-          python3 ingest/ingest.py --playlist-channel "${{ github.event.inputs.channel_id }}" --playlist-units "${{ github.event.inputs.units }}"
+          python3 ingest/ingest.py --run --playlist-channel "${{ github.event.inputs.channel_id }}" --playlist-units "${{ github.event.inputs.units }}"
