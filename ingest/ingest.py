@@ -250,23 +250,28 @@ def channel_list(path):
     return out
 
 
-def table_has(cid):
-    """True when the table already holds at least one of this channel's videos.
+def measure_capped(st):
+    """Record the real upload count of channels that already sit at the playlistItems ceiling.
 
-    The resume state lives in a run artifact, so it can go missing; when it does, the walk used to
-    start over and pay a unit per 50 videos for rows that were already there. One cheap existence
-    query per unknown channel keeps that from costing quota. A failed query answers False, so the
-    channel is walked normally rather than skipped by mistake.
+    Those channels are marked done, so the walk never looks them up again and the gap would stay
+    invisible. One channels.list call each (the same single unit the walk spends on any channel)
+    writes statistics.videoCount into the state and logs what is missing.
     """
-    h = {"apikey": SBS}
-    if SBS.startswith("eyJ"):
-        h["Authorization"] = "Bearer " + SBS
-    q = "/rest/v1/videos?select=video_id&channel_id=eq." + urllib.parse.quote(cid) + "&limit=1"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(SB + q, headers=h), timeout=20) as r:
-            return bool(json.loads(r.read().decode("utf-8", "ignore") or "[]"))
-    except Exception:
-        return False
+    for cid, ch in st.items():
+        if not isinstance(ch, dict) or ch.get("api_total") or (ch.get("videos") or 0) < 20000:
+            continue
+        try:
+            d = api("channels", part="statistics", id=cid)
+            it = (d.get("items") or [{}])[0]
+            ch["api_total"] = int((it.get("statistics") or {}).get("videoCount") or 0)
+            ch["capped"] = True
+            save_state(st)
+            log("capped channel", ch.get("name") or cid, "have", ch.get("videos", 0),
+                "of", ch["api_total"], "| missing", max(0, ch["api_total"] - ch.get("videos", 0)))
+        except SystemExit:
+            raise
+        except Exception as e:
+            log("measure failed", ch.get("name") or cid, e)
 
 
 def pass_ids(channels, id_units, st, dry=False):
@@ -274,6 +279,8 @@ def pass_ids(channels, id_units, st, dry=False):
     units = 0
     videos = 0
     fails = 0
+    if not dry:
+        measure_capped(st)
     for cid, name in channels:
         if fails >= 3:
             log("3 channels failed in a row; stopping so a bad key/quota does not burn the run")
@@ -281,20 +288,12 @@ def pass_ids(channels, id_units, st, dry=False):
         ch = st.setdefault(cid, {"token": None, "videos": 0, "done": False, "name": name})
         if ch.get("done"):
             continue
-        if not ch.get("videos") and not ch.get("in_table") and table_has(cid):
-            # Already collected, even though this state file has no record of it. Skipping is free;
-            # walking it again would spend a unit per 50 videos to rewrite rows that exist.
-            ch["done"] = True
-            ch["in_table"] = True
-            save_state(st)
-            log("already in table", name or cid, "- skipped, no units spent")
-            continue
         if units >= id_units:
             log("id budget spent; stopping")
             break
         if ch.get("token") is None:
             try:
-                d = api("channels", part="contentDetails", id=cid)
+                d = api("channels", part="contentDetails,statistics", id=cid)
             except Exception as e:
                 fails += 1
                 log("skip", name or cid, e); ch["done"] = True; save_state(st); continue
@@ -303,6 +302,10 @@ def pass_ids(channels, id_units, st, dry=False):
                 log("no channel", name or cid); ch["done"] = True; save_state(st); continue
             fails = 0
             ch["uploads"] = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            try:
+                ch["api_total"] = int((items[0].get("statistics") or {}).get("videoCount") or 0)
+            except Exception:
+                ch["api_total"] = 0
             ch["token"] = ""
             save_state(st)
         while units < id_units:
@@ -345,6 +348,13 @@ def pass_ids(channels, id_units, st, dry=False):
                 ch["done"] = True
                 save_state(st)
                 log("channel done", name or cid, "total", ch["videos"], "units", units)
+                total = ch.get("api_total") or 0
+                if total and ch["videos"] < total:
+                    # playlistItems stops at 20000 items, so the rest of a big channel is unreachable
+                    # this way. Record the gap instead of pretending the channel is complete.
+                    ch["capped"] = True
+                    log("channel capped", name or cid, "have", ch["videos"], "of", total,
+                        "| missing", total - ch["videos"], "- playlistItems stops at 20000")
                 break
             save_state(st)
     return units, videos
