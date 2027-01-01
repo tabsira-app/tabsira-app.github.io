@@ -61,10 +61,11 @@
   },
   {
    "d": "2027-01-01",
-   "total": 130,
+   "total": 132,
    "by_asset": {
-    "tabsiratube-1.9.9.apk": 0,
-    "tabsiratube-1.9.8.apk": 2,
+    "tabsiratube-2.0.0.apk": 0,
+    "tabsiratube-1.9.9.apk": 1,
+    "tabsiratube-1.9.8.apk": 3,
     "tabsiratube-1.9.5.apk": 5,
     "tabsiratube-1.9.4.apk": 5,
     "tabsiratube-1.9.2.apk": 4,
